@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generator SPTJM Insentif Guru PAUD - Dinas Pendidikan Kabupaten Bekasi</title>
+<title>SPTJM Praktis - Generator SPTJM Insentif Guru PAUD</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
@@ -321,6 +321,14 @@ table.ta{table-layout:fixed;width:100%;border-collapse:collapse;border:1px solid
 @keyframes rtmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media print{.runtxt{display:none!important}}
 </style>
+<style id="v6">
+.gd{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+.gd summary{cursor:pointer;font-weight:700;font-size:15.5px;padding:11px 14px;color:var(--navy)}
+.gd[open] summary{border-bottom:1px solid var(--line);background:#f4f7fc}
+.gb{padding:8px 16px 12px;font-size:14.5px;line-height:1.65}
+.gb ul,.gb ol{margin:6px 0 0;padding-left:20px}.gb li{margin:4px 0}
+.gb code{background:#eef2f9;padding:1px 5px;border-radius:4px;font-size:13px}
+</style>
 </head>
 <body>
 <header class="hdr" role="banner" aria-label="Dinas Pendidikan Kabupaten Bekasi"></header>
@@ -413,6 +421,71 @@ table.ta{table-layout:fixed;width:100%;border-collapse:collapse;border:1px solid
 </div></section>
 <!-- ========== ABSENSI ========== -->
 
+<!-- ========== PANDUAN ========== -->
+<section class="page" id="p_help" hidden><div class="card"><div class="ph">PANDUAN PENGGUNAAN – SPTJM PRAKTIS</div><div class="fb" style="flex:none;padding-bottom:18px"><p class="note" style="margin:0 0 12px">Klik judul menu untuk membuka atau menutup panduannya.</p><details class="gd"><summary>0. Urutan kerja yang disarankan</summary><div class="gb"><ol>
+<li>Isi <b>Data Sekolah</b> dan <b>Data Kepala Sekolah</b> (cukup sekali, data tersimpan).</li>
+<li>Isi <b>Data Guru</b> (impor Excel atau ketik manual).</li>
+<li>Atur <b>Periode Pencairan</b> (triwulan, tahun, nomor surat).</li>
+<li>Unggah kop surat di <b>Pengaturan</b>.</li>
+<li>Cek pratinjau di <b>Generator SPTJM</b>, lalu cetak SPTJM, surat, barcode, dan absensi.</li>
+</ol><p class="note">Semua perubahan langsung tersimpan otomatis di browser perangkat ini. Data tidak dikirim ke server mana pun.</p></div></details><details class="gd"><summary>1. Dashboard / Generator SPTJM</summary><div class="gb"><ul>
+<li><b>Kartu statistik</b>: Total Guru, Total Usulan (nominal per bulan × 3 bulan), Status Dokumen, dan Periode.</li>
+<li><b>Formulir Data SPTJM</b>: isi Nomor Surat, Triwulan, Tahun, Nama Kepala Sekolah, NPSN, Tempat &amp; Tanggal (klik kolomnya untuk memilih), dan unggah Kop Sekolah. Pratinjau di sebelah kanan berubah langsung.</li>
+<li><b>Pratinjau Dokumen</b>: tombol − dan + untuk memperbesar/memperkecil tampilan; ikon printer untuk mencetak; ikon unduh untuk menyimpan PDF (di dialog cetak pilih tujuan "Simpan sebagai PDF").</li>
+<li><b>Menu Cetak</b>: empat tombol pintas ke Cetak SPTJM, Surat Permohonan, Barcode Pegawai, dan Absensi.</li>
+<li><b>Daftar Guru Penerima Insentif</b>: tabel ringkas; gunakan kotak "Cari nama guru..." untuk menyaring.</li>
+<li>Kosongkan Nomor Surat bila ingin diisi tangan; di cetakan akan muncul titik-titik.</li>
+<li>Pada SPTJM, sisakan ruang di kotak <b>MATERAI Rp 10.000</b> lalu tempel materai asli setelah dicetak.</li>
+</ul></div></details><details class="gd"><summary>2. Data Sekolah</summary><div class="gb"><ul>
+<li>Isi <b>Nama Instansi</b> (muncul di SPTJM, surat, judul absensi, dan judul kartu barcode), <b>NPSN</b>, <b>Nama Kecamatan</b>, serta <b>Tempat &amp; Tanggal</b>.</li>
+<li>Tempat &amp; tanggal dipakai pada tanda tangan SPTJM dan absensi.</li>
+<li>Periksa ejaan nama instansi karena tampil di semua dokumen.</li>
+</ul></div></details><details class="gd"><summary>3. Data Kepala Sekolah</summary><div class="gb"><ul>
+<li>Isi Nama, Jabatan, NIK, No. Rekening, Nama Bank, dan <b>NIP</b> (NIP tampil di bawah nama pada tanda tangan absensi).</li>
+<li>Centang <b>"Masukkan kepala sekolah sebagai baris pertama tabel"</b> bila kepala sekolah juga menerima insentif; ia akan muncul di SPTJM, surat, barcode, dan absensi. Hilangkan centang bila tidak.</li>
+</ul></div></details><details class="gd"><summary>4. Data Guru</summary><div class="gb"><ul>
+<li><b>Impor Excel</b>: klik "Unduh template XLSX", isi mulai baris ke-2 (hapus baris contoh), lalu unggah di "Unggah file .xlsx".</li>
+<li>Kolom template: Nama, NIK, Jabatan, No Rekening, Bank, Nama Di Rekening, Status Keaktifan, Nominal Insentif/Bulan. Jangan ubah nama kolom di baris pertama.</li>
+<li>Format kolom NIK dan No Rekening sebagai <b>teks</b> agar angka 0 di depan tidak hilang. Nominal diisi angka saja, misalnya 100000.</li>
+<li><b>Mode impor</b>: "Ganti seluruh data guru" menghapus data lama; "Tambahkan ke data yang ada" menambah di bawahnya.</li>
+<li><b>Edit manual</b>: ubah isian tiap guru langsung; "Nama di rekening" yang kosong otomatis memakai nama guru; status keaktifan bisa "Aktif" atau "Tidak Aktif".</li>
+<li><b>+ Tambah guru</b> menambah satu baris baru; <b>Hapus</b> menghapus satu guru; <b>Hapus semua guru</b> mengosongkan daftar (ada konfirmasi).</li>
+<li>Sheet "Data Surat" pada template juga dapat mengisi data surat permohonan sekaligus.</li>
+</ul></div></details><details class="gd"><summary>5. Periode Pencairan</summary><div class="gb"><ul>
+<li>Pilih <b>Triwulan</b> (I: Jan–Mar, II: Apr–Jun, III: Jul–Sep, IV: Okt–Des) dan <b>Tahun</b>.</li>
+<li>Pilihan ini otomatis mengubah judul SPTJM, kalimat pernyataan, daftar lampiran surat, dan kartu Periode di dashboard.</li>
+<li>Isi <b>Nomor Surat</b> bila sudah ada.</li>
+</ul></div></details><details class="gd"><summary>6. Generator SPTJM</summary><div class="gb"><ul>
+<li>Membuka halaman yang sama dengan Dashboard. Gunakan untuk memeriksa pratinjau SPTJM sebelum dicetak.</li>
+<li>Tabel berisi nama dan NIK, jabatan, rekening, nominal × 3 bulan, subtotal, status AKTIF, dan <b>Total Nominal Usulan</b>.</li>
+<li>Bila guru banyak, tabel berlanjut ke halaman berikutnya dengan judul kolom diulang.</li>
+</ul></div></details><details class="gd"><summary>7. Cetak Surat</summary><div class="gb"><ul>
+<li>Isi Tempat, Tanggal Surat, Nomor Surat, Sifat, Lampiran, dan <b>Kepada (Yth.)</b>.</li>
+<li>Perihal, kalimat pembuka, daftar lampiran, dan kalimat penutup sudah terisi otomatis menurut periode; ubah hanya jika perlu. Daftar lampiran ditulis satu baris satu butir.</li>
+<li>Tabel guru di surat diambil dari Data Guru. Kop surat diambil dari yang diunggah.</li>
+<li>Klik tombol cetak di halaman ini untuk mencetak surat.</li>
+</ul></div></details><details class="gd"><summary>8. Arsip Dokumen</summary><div class="gb"><p>Terdiri dari dua tab:</p>
+<ul>
+<li><b>Barcode Pegawai</b>: isi "Judul kartu" (kosong = nama instansi) dan pilih isi barcode (NIK atau No. rekening). Barcode CODE128 dibuat otomatis; 10 kartu per halaman F4. Kartu dengan data kosong menampilkan "Data barcode kosong". Barcode membutuhkan koneksi internet saat halaman pertama dimuat.</li>
+<li><b>Cetak Absensi</b>: pilih Bulan (atau "Semua bulan" untuk Januari–Desember sekaligus) dan Tahun, isi Kecamatan serta Tempat &amp; Tanggal. Centang kalender libur otomatis (Kaldik Jawa Barat dan libur nasional/cuti bersama) bila diinginkan. Kolom <b>Libur tambahan</b>: satu baris satu libur, contoh <code>2026-03-10, Libur sekolah</code> atau <code>2026-04-06 s.d 2026-04-08, Kegiatan yayasan</code>.</li>
+<li>Absensi berformat landscape F4, 10 orang per halaman; hari Minggu dan libur berwarna merah. Tanda tangan Kepala Sekolah ada di bawah tabel. Opsi kop surat di absensi bersifat pilihan.</li>
+</ul></div></details><details class="gd"><summary>9. Pengaturan</summary><div class="gb"><ul>
+<li><b>Kop surat (gambar)</b>: unggah gambar kop; dipakai di SPTJM, surat, dan (jika dicentang) absensi. Tombol hapus mengembalikan ke tampilan awal.</li>
+<li><b>Barcode validasi</b> dan <b>Teks barcode validasi</b>: gambar dan tulisan di kiri bawah SPTJM (misalnya "SIVERA Divalidasi").</li>
+<li><b>Simpan</b>: menyimpan data dan menampilkan notifikasi. <b>Unduh template XLSX</b> tersedia di sini juga.</li>
+<li><b>Kembalikan data contoh</b>: menghapus semua isian dan mengembalikan ke data awal. Gunakan dengan hati-hati.</li>
+</ul></div></details><details class="gd"><summary>10. Tips cetak F4 yang presisi</summary><div class="gb"><ul>
+<li>Di dialog cetak, pilih ukuran kertas <b>F4/Folio (215 × 330 mm)</b>; jika tidak tersedia, buat ukuran kustom di pengaturan printer.</li>
+<li>Skala/Scale: <b>100% (Default)</b>, jangan "Fit to page". Margin: <b>Default atau None</b>. Aktifkan <b>Background graphics</b> agar warna merah/hijau absensi tercetak.</li>
+<li>Absensi otomatis berorientasi <b>landscape</b>; SPTJM, surat, dan barcode <b>portrait</b>.</li>
+<li>Gunakan Google Chrome atau Microsoft Edge untuk hasil terbaik.</li>
+</ul></div></details><details class="gd"><summary>11. Keamanan data &amp; pemecahan masalah</summary><div class="gb"><ul>
+<li>Data tersimpan di browser (localStorage) pada perangkat ini. Menghapus data situs/riwayat browser akan menghapus data aplikasi. Simpan salinan data guru dalam file Excel.</li>
+<li>Data tidak otomatis pindah antar perangkat atau browser; impor ulang Excel di perangkat baru.</li>
+<li>Pratinjau tidak berubah: periksa kolom isian dan muat ulang halaman.</li>
+<li>Barcode atau impor Excel tidak berfungsi: pastikan terhubung internet lalu muat ulang.</li>
+<li>Hasil cetak terpotong: periksa ukuran kertas F4 dan skala 100%.</li>
+</ul></div></details></div></div></section>
 <!-- ========== PENGATURAN ========== -->
 <section class="page" id="p_set" hidden><div class="card"><div class="ph">PENGATURAN</div><div class="fb" id="f_set"></div></div></section>
 </main>
@@ -469,7 +542,7 @@ $('bigic').innerHTML=ic('fcheck',42);$('si1').innerHTML=ic('users',30);$('si3').
 $('pr1').innerHTML=ic('print',20);$('pr2').innerHTML=ic('dl',20);
 
 /* ---------- navigasi ---------- */
-const NAV=[['gen','home','Dashboard'],['school','school','Data Sekolah'],['head','user','Data Kepala Sekolah'],['teach','users','Data Guru'],['period','cal','Periode Pencairan'],['gen','fcheck','Generator SPTJM'],['let','file','Cetak Surat'],['arc','folder','Arsip Dokumen'],['set','gear','Pengaturan']];
+const NAV=[['gen','home','Dashboard'],['school','school','Data Sekolah'],['head','user','Data Kepala Sekolah'],['teach','users','Data Guru'],['period','cal','Periode Pencairan'],['gen','fcheck','Generator SPTJM'],['let','file','Cetak Surat'],['arc','folder','Arsip Dokumen'],['set','gear','Pengaturan'],['help','file','Panduan']];
 $('nav').insertAdjacentHTML('afterbegin',NAV.map((n,i)=>`<a data-i="${i}">${ic(n[1],24)}<span>${n[2]}</span></a>`).join(''));
 function go(i){navI=i;cur=NAV[i][0];
   document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!=='p_'+cur);
