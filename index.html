@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPTJM Praktis - Generator SPTJM Insentif Guru PAUD</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
 <style id="pgs"></style>
 <style>
@@ -329,6 +328,140 @@ table.ta{table-layout:fixed;width:100%;border-collapse:collapse;border:1px solid
 .gb ul,.gb ol{margin:6px 0 0;padding-left:20px}.gb li{margin:4px 0}
 .gb code{background:#eef2f9;padding:1px 5px;border-radius:4px;font-size:13px}
 </style>
+<style id="v7">
+.ipt{overflow-x:auto;margin:14px 0}
+.ipt table{border-collapse:collapse;width:100%;min-width:920px;font-size:13px}
+.ipt th{background:#eef2f9;padding:7px 6px;text-align:left;font-size:12px}
+.ipt td{padding:3px 3px}
+.ipt input{width:100%;border:1px solid var(--line);border-radius:6px;height:32px;padding:0 6px;font:inherit;font-size:13px;box-sizing:border-box}
+.ipt .x{border:0;background:none;color:#c0392b;font-weight:700;cursor:pointer;font-size:15px}
+.imsgp.err{color:#c0392b;font-weight:600}
+@media print{
+  body.pm-imp .paper{width:auto!important;min-height:0!important;padding:0!important}
+ #v_imp{zoom:1!important;width:auto!important}
+}
+</style>
+<style id="v8">
+/* SPTJM: ringkas agar muat 1 halaman F4, tanda tangan tidak terpisah */
+.paper.sp .fit{position:relative}
+.paper.sp .jdl{margin-top:6mm;font-size:17px}
+.paper.sp .by{margin-top:5mm}
+.paper.sp .fld{margin-top:2mm}.paper.sp .fld div{padding:1px 0 2px}
+.paper.sp .p1{margin-top:4mm;line-height:1.7}
+.paper.sp .dh{margin:5mm 0 2mm}
+.paper.sp .p2{margin:5mm 0 0;line-height:1.7}
+.paper.sp .ttd{margin-top:5mm}
+.paper.sp .val{padding-top:16mm}
+.paper.sp .sg .mat{height:18mm;margin:3mm auto}
+.endblk{break-inside:avoid;page-break-inside:avoid}
+/* Absensi: tinggi baris mengikuti jumlah guru */
+.ab .ta tbody td{height:var(--rh,11mm)!important}
+.ta td.hl:not(.hz) span{white-space:normal;text-align:center;line-height:1.15}
+.ta td.hl{overflow:hidden}
+.nav{min-height:860px}
+@media print{.paper.sp .fit{position:static}}
+</style>
+<style id="v9">
+/* ===== SPTJM: font, ukuran, bobot, warna & kolom disamakan dengan PDF SIVERA (Plus Jakarta Sans) ===== */
+.paper.sp,.paper.sp *{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+.paper.sp{font-size:10.5pt;font-weight:500;color:#1e293b;line-height:1.64}
+.paper.sp .jdl{font-size:15pt;font-weight:800;line-height:1.4;letter-spacing:.8px;color:#0f172a;margin:24px 8px 0;padding:0 10px 6px;border-bottom:2px solid #0f172a}
+.paper.sp .nmr{font-size:10.5pt;font-weight:700;letter-spacing:1.4px;margin:7px 0 0;color:#1e293b}
+.paper.sp .by{margin:32px 0 0;font-weight:500}
+.paper.sp .fld{margin:20px 0 0 16px}
+.paper.sp .fld div{line-height:1.55;padding:6px 0 7px}
+.paper.sp .fld span.l{width:128px;font-weight:500}
+.paper.sp .fld b{font-weight:700}
+.paper.sp .p1{margin:16px 0 0;line-height:1.64;font-weight:500}
+.paper.sp .dh{margin:22px 0 13px;font-size:9pt;font-weight:700;letter-spacing:.9px;color:#0f172a}
+.paper.sp .p2{margin:31px 0 0;line-height:1.64;font-weight:500}
+.paper.sp table.t{table-layout:fixed;width:100%;border:1px solid #1e293b;font-size:8.2pt;line-height:1.3}
+.paper.sp .t th,.paper.sp .t td{border:1px solid #1e293b;background:#fff}
+.paper.sp .t th{font-size:6.7pt;font-weight:700;letter-spacing:.3px;color:#0f172a;padding:0 4px;height:40px;line-height:1.5;text-transform:uppercase}
+.paper.sp .t td{font-size:8.2pt;font-weight:500;padding:8px 4px;color:#1e293b;letter-spacing:0}
+.paper.sp .t td.nm{text-align:left;padding-left:6px;font-size:7.5pt;font-weight:700;line-height:1.25;text-transform:uppercase;word-break:normal;overflow-wrap:break-word}
+.paper.sp .t td.nm small{display:block;font-size:6pt;font-weight:600;letter-spacing:.3px;color:#272d37;text-transform:none;line-height:1.3;margin-top:1px}
+.paper.sp .t td.rk{font-size:8.2pt;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.paper.sp .t td.rk small{display:block;font-size:6.7pt;font-weight:500;color:#272d37;letter-spacing:0;margin-top:2px}
+.paper.sp .t td.n{font-size:8.2pt;font-weight:500;white-space:nowrap;padding-left:2px;padding-right:2px}
+.paper.sp .t td.n2{font-size:8.2pt;font-weight:700;white-space:nowrap;padding-left:2px;padding-right:2px}
+.paper.sp .t td.stt{font-size:6.7pt;font-weight:700;color:#059669}
+.paper.sp .t tr.tot td{background:#fff;padding:0 8px;height:37px}
+.paper.sp .t tr.tot td.lb{text-align:right;font-size:8.2pt;font-weight:700;padding-right:20px;color:#1e293b}
+.paper.sp .t tr.tot td.v{text-align:left;font-size:10.5pt;font-weight:800;color:#0f172a;padding-left:8px;white-space:nowrap}
+/* rapatkan jarak bila halaman penuh (ukuran huruf tidak berubah) */
+.paper.sp .fit.t1 .jdl{margin-top:14px}.paper.sp .fit.t1 .by{margin-top:22px}.paper.sp .fit.t1 .fld{margin-top:12px}
+.paper.sp .fit.t1 .fld div{padding:3px 0 4px}.paper.sp .fit.t1 .p1{margin-top:10px}.paper.sp .fit.t1 .dh{margin:16px 0 8px}
+.paper.sp .fit.t1 .p2{margin-top:20px}.paper.sp .fit.t1 .ttd{margin-top:4mm}.paper.sp .fit.t1 .val{padding-top:10mm}.paper.sp .fit.t1 .sg .mat{height:16mm}
+.paper.sp .fit.t2 .jdl{margin-top:6px}.paper.sp .fit.t2 .by{margin-top:14px}.paper.sp .fit.t2 .fld{margin-top:8px}
+.paper.sp .fit.t2 .fld div{padding:1px 0 2px}.paper.sp .fit.t2 .p1{margin-top:6px}.paper.sp .fit.t2 .dh{margin:10px 0 6px}
+.paper.sp .fit.t2 .p2{margin-top:12px}.paper.sp .fit.t2 .ttd{margin-top:3mm}.paper.sp .fit.t2 .val{padding-top:6mm}.paper.sp .fit.t2 .sg .mat{height:14mm;margin:2mm auto}
+.paper.sp .fit.t2 .t td{padding-top:5px;padding-bottom:5px}
+</style>
+<style id="v10">
+/* ===== KOP: lebar gambar = lebar batas tulisan, rata kiri-kanan, proporsi asli ===== */
+.paper .kop{height:auto;min-height:0;display:block;margin:0 0 3mm;text-align:left}
+.paper .kop img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:fill;margin:0}
+.paper .kop .lg{justify-content:center}
+.paper.ab .kop{max-height:none;margin:0 0 2mm}
+.paper.ab .kop img{width:100%;height:auto;max-height:30mm;object-fit:contain}
+.paper.sp .kop{margin-bottom:2mm}
+</style>
+<style id="v11">
+/* ===== Surat permohonan ===== */
+.paper.sr{font-family:'Times New Roman',Tinos,Times,serif;font-size:12pt;line-height:1.45;color:#000}
+.paper.sr .tg{text-align:right;margin:2mm 0 3mm}
+.paper.sr table.mt{border-collapse:collapse}
+.paper.sr table.mt td{padding:1px 0;vertical-align:top;font-size:12pt}
+.paper.sr table.mt td:first-child{width:32mm}.paper.sr table.mt td:nth-child(2){width:5mm}
+.paper.sr .yth{margin:5mm 0 3mm}
+.paper.sr p{margin:3mm 0;text-align:justify}
+.paper.sr table.rt{width:100%;border-collapse:collapse;margin:3mm 0;table-layout:auto}
+.paper.sr table.rt th,.paper.sr table.rt td{border:1px solid #000;padding:2px 6px;font-size:11pt;background:#fff}
+.paper.sr table.rt th{text-align:center;background:#f0f0f0;font-weight:700}
+.paper.sr table.rt td.c{text-align:center}.paper.sr table.rt td.r{text-align:right;white-space:nowrap}
+.paper.sr table.rt tr{break-inside:avoid;page-break-inside:avoid}
+.paper.sr ol.ls{margin:2mm 0 2mm 7mm;padding-left:6mm}
+.paper.sr .sgn{width:78mm;margin:6mm 0 0 auto;text-align:center;break-inside:avoid;page-break-inside:avoid}
+.paper.sr .sgn .sp{height:22mm}
+.paper.sr .sgn .nama{font-weight:700;text-decoration:underline;text-transform:uppercase}
+.impsec{margin-bottom:14px}
+.nav a span{min-width:0;line-height:1.2;white-space:normal}.nav a{gap:12px}
+@media print{
+ .zw,#v_let,#v_ab,#v_bc,#v_imp,#v_imp_sr,#v_imp_ab,#v_sr{zoom:1!important;width:auto!important}
+ body.pm-surat .paper.sr{width:auto!important;min-height:0!important;padding:0!important}
+ .impsec{margin:0!important}
+}
+</style>
+<style id="v12">
+/* ===== layout ramping: form kiri, pratinjau kanan (tanpa scroll) ===== */
+.tw2{display:grid;grid-template-columns:minmax(300px,4fr) 6fr;gap:14px;align-items:start;margin-bottom:14px}
+.tw2.wide{grid-template-columns:minmax(280px,3fr) 7fr}
+.tw2>.card{margin:0}.tw2 .pvc{position:sticky;top:8px}
+.slim .g2{grid-template-columns:1fr}.slim .g2 .fr{grid-template-columns:130px 1fr}
+.pvbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:#f7f9fd}
+.pvbar .btn{padding:8px 12px;font-size:13px}
+.pvs.fixh{height:calc(100vh - 190px);min-height:380px;overflow:auto;padding:8px;background:#e9edf2}
+#ipnote{display:none}
+.nav{position:sticky;top:0;align-self:start}
+.zmc{margin-left:auto;display:flex;gap:4px;align-items:center;font-weight:700;font-size:13px;color:#0b2d7a}
+.zmc button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;color:#0b2d7a}
+@media(max-width:1150px){.nav{position:static}.tw2,.tw2.wide{grid-template-columns:1fr}.tw2 .pvc{position:static}}
+/* ===== Surat permohonan: mengikuti file Word (F4 210x330mm, margin 11mm, Arial 12pt) ===== */
+.paper.sr{width:210mm;min-height:330mm;padding:11mm;font-family:Arial,Helvetica,'Liberation Sans',sans-serif;font-size:12pt;line-height:13.8pt;color:#000;box-sizing:border-box;background:#fff}
+.paper.sr div{margin:0}
+.paper.sr .kop{margin:0;min-height:0}.paper.sr .kop img{width:100%;height:auto;max-height:none}
+.paper.sr .lb{display:inline-block;text-indent:0}
+.paper.sr table.tb6{border-collapse:collapse;table-layout:fixed;width:170.6mm;margin-left:8.89mm}
+.paper.sr table.tb6 th,.paper.sr table.tb6 td{border:.5pt solid #000;padding:0 1.9mm;text-align:center;vertical-align:middle;font-weight:400;font-size:12pt;line-height:13.8pt;background:#fff}
+.paper.sr table.tb6 th{height:8.1mm}.paper.sr table.tb6 td{height:14mm}
+.paper.sr table.tb6 td.nm{text-align:left}.paper.sr table.tb6 td.bk{font-size:9pt;line-height:11pt}
+@media print{body.pm-surat .paper.sr{width:auto!important;min-height:0!important;padding:0!important}
+ .vw[hidden]{display:none!important}
+ .tw2{display:block!important}.tw2 .pvc{position:static!important;box-shadow:none!important;border-radius:0!important;margin:0!important}
+ .pvs.fixh{height:auto!important;min-height:0!important;overflow:visible!important;padding:0!important;background:none!important}
+ .pvbar{display:none!important}.nav{position:static!important}}
+</style>
 </head>
 <body>
 <header class="hdr" role="banner" aria-label="Dinas Pendidikan Kabupaten Bekasi"></header>
@@ -356,7 +489,7 @@ table.ta{table-layout:fixed;width:100%;border-collapse:collapse;border:1px solid
     <div class="card" id="pvp"><div class="ph" id="ph2"></div>
       <div class="pvtool"><div class="zb"><button type="button" id="zm">−</button><span id="zv" style="padding:0 8px">100%</span><button type="button" id="zp">+</button></div><span style="color:#cbd5e1">|</span><button type="button" id="pr1" title="Cetak" aria-label="Cetak"></button><button type="button" id="pr2" title="Simpan PDF" aria-label="Simpan PDF"></button></div>
       <div class="pvb" id="pvb"><div class="zw" id="zw">
-<article class="paper" id="paper">
+<article class="paper sp" id="paper"><div class="fit">
   <div class="kop" id="kop"></div>
   <h2 class="jdl" id="jdl"></h2>
   <div class="nmr" id="nmr"></div>
@@ -370,120 +503,104 @@ table.ta{table-layout:fixed;width:100%;border-collapse:collapse;border:1px solid
   <p class="p1" id="p1"></p>
   <div class="dh" id="dh"></div>
   <table class="t">
-    <thead><tr><th style="width:6%">No</th><th style="width:21%">Nama &amp; NIK</th><th style="width:13%">Jabatan</th><th style="width:16%">No Rekening</th><th style="width:17%">Nominal<br>Insentif/Bulan</th><th style="width:14%">Nominal<br>Insentif</th><th style="width:13%">Status<br>Keaktifan</th></tr></thead>
+    <thead><tr><th style="width:5.96%">No</th><th style="width:17.74%">Nama &amp; NIK</th><th style="width:12.82%">Jabatan</th><th style="width:14.9%">No Rekening</th><th style="width:19.67%">Nominal<br>Insentif/Bulan</th><th style="width:14.44%">Nominal<br>Insentif</th><th style="width:14.47%">Status<br>Keaktifan</th></tr></thead>
     <tbody id="tb"></tbody>
   </table>
-  <p class="p2">Apabila di kemudian hari terbukti pernyataan ini tidak benar dan menimbulkan kerugian negara, saya bersedia menerima sanksi hukum sesuai dengan peraturan perundang-undangan yang berlaku.</p>
+  <div class="endblk"><p class="p2">Apabila di kemudian hari terbukti pernyataan ini tidak benar dan menimbulkan kerugian negara, saya bersedia menerima sanksi hukum sesuai dengan peraturan perundang-undangan yang berlaku.</p>
   <div class="ttd">
     <div class="val" id="val"></div>
     <div class="sg"><div id="tt"></div><div id="jb2"></div><div class="mat">MATERAI<br>Rp 10.000</div><div class="nama" id="nm2"></div></div>
-  </div>
-</article>
+  </div></div>
+</div></article>
       </div></div>
     </div>
   </div>
   <div class="card noprt" id="pmenu"><div class="ph" id="ph4"></div><div class="fb" style="display:flex;gap:12px;flex-wrap:wrap;padding:14px 20px;flex:none">
-    <button type="button" class="btn p" data-pr="sptjm"></button><button type="button" class="btn" data-pr="surat"></button><button type="button" class="btn" data-pr="bar"></button><button type="button" class="btn" data-pr="abs"></button>
-    <span class="note" style="align-self:center;margin:0">Tombol “Buka” menampilkan pratinjau dan kolom isian dokumen; cetak dilakukan dari tombol Cetak di halaman tersebut.</span></div></div>
+    <button type="button" class="btn p" data-pr="sptjm"></button><button type="button" class="btn" data-pr="surat"></button><button type="button" class="btn" data-pr="abs"></button><button type="button" class="btn" data-pr="bar"></button>
+    <span class="note" style="align-self:center;margin:0">Semua dokumen terisi otomatis dari menu Import File PDF.</span></div></div>
   <div class="card"><div class="ph" id="ph3"></div>
     <table class="gt"><thead><tr><th>No</th><th>Nama Guru</th><th>NIK</th><th>Jabatan</th><th>Nominal/Bulan</th><th>Status</th></tr></thead><tbody id="gtb"></tbody></table>
   </div>
 </section>
 
-<!-- ========== DATA SEKOLAH ========== -->
-<section class="page" id="p_school" hidden><div class="card"><div class="ph">DATA SEKOLAH</div><div class="fb" id="f_school"></div></div></section>
-<!-- ========== DATA KEPALA SEKOLAH ========== -->
-<section class="page" id="p_head" hidden><div class="card"><div class="ph">DATA KEPALA SEKOLAH</div><div class="fb" id="f_head"></div></div></section>
-<!-- ========== DATA GURU ========== -->
-<section class="page" id="p_teach" hidden>
-  <div class="card"><div class="ph">IMPOR DATA GURU / PEGAWAI (EXCEL)</div><div class="fb">
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn p" id="tpl">⬇ Unduh template XLSX</button></div>
-    <div class="fr" style="margin-top:14px"><label for="imp">Unggah file .xlsx</label><div class="inp"><input type="file" id="imp" class="impf" accept=".xlsx,.xls"></div></div>
-    <div class="fr"><label for="imode">Mode impor</label><div class="inp"><select id="imode"><option value="rep">Ganti seluruh data guru</option><option value="add">Tambahkan ke data yang ada</option></select></div></div>
-    <p class="note imsg" id="imsg">Kolom template: Nama, NIK, Jabatan, No Rekening, Bank, Nominal Insentif/Bulan.</p>
-  </div></div>
-  <div class="card"><div class="ph">DAFTAR &amp; EDIT DATA GURU</div><div class="fb"><div id="gl"></div>
-    <div style="display:flex;gap:10px;margin-top:14px"><button type="button" class="btn p" id="addg">+ Tambah guru</button><button type="button" class="btn" id="clr">Hapus semua guru</button></div></div></div>
+<!-- ========== IMPORT PDF ========== -->
+<section class="page" id="p_imp" hidden>
+  <div class="tw2">
+    <div class="card noprt slim"><div class="ph" id="ph_i"></div><div class="fb" id="f_imp" style="flex:none;padding-bottom:14px"></div></div>
+    <div class="card pvc"><div class="ph noprt" id="ph_pv"></div>
+      <div class="pvbar noprt"><div class="tabs" style="margin:0"><button type="button" data-imt="sp" class="on">SPTJM</button><button type="button" data-imt="sr">Surat Permohonan</button><button type="button" data-imt="ab">Absen Kehadiran</button></div></div>
+      <div class="pvbar noprt"><button type="button" class="btn p" data-ipp="imp" id="b_sp"></button><button type="button" class="btn p" data-ipp="surat" id="b_sr"></button><button type="button" class="btn p" data-ipp="abs" id="b_ab"></button></div>
+      <p class="note noprt" id="ipnote" style="margin:6px 12px"></p>
+      <div class="pvs fixh"><div class="vw" id="v_imp"></div><div class="vw" id="v_imp_sr" hidden></div><div class="vw" id="v_imp_ab" hidden></div></div>
+    </div>
+  </div>
+  <div class="card noprt" id="ipr" hidden></div>
 </section>
-<!-- ========== PERIODE ========== -->
-<section class="page" id="p_period" hidden><div class="card"><div class="ph">PERIODE PENCAIRAN</div><div class="fb" id="f_period"></div></div></section>
-<section class="page" id="p_let" hidden>
-  <div class="card noprt"><div class="ph" id="ph_l"></div><div class="fb" id="f_let" style="flex:none;padding-bottom:18px"></div></div>
-  <div class="pvs" style="background:#e9edf2;border-radius:12px;padding:12px 6px"><div class="vw" id="v_let"></div></div>
+<!-- ========== CETAK SURAT PERMOHONAN ========== -->
+<section class="page" id="p_srt" hidden>
+  <div class="tw2">
+    <div class="card noprt slim"><div class="ph" id="ph_sr"></div><div class="fb" id="f_sr" style="flex:none;padding-bottom:14px"></div></div>
+    <div class="card pvc"><div class="ph noprt" id="ph_sr3"></div><div class="pvbar noprt"><button type="button" class="btn p" data-ipp="surat" id="b_sr3"></button></div><div class="pvs fixh"><div class="vw" id="v_sr"></div></div></div>
+  </div>
 </section>
 <!-- ========== BARCODE ========== -->
-<section class="page" id="p_arc" hidden><div class="tabs noprt"><button type="button" data-sub="bar" class="on">Barcode Pegawai</button><button type="button" data-sub="abs">Cetak Absensi</button></div><div id="sub_bar">
-  <div class="card noprt"><div class="ph">BARCODE PEGAWAI (LANDSCAPE)</div><div class="fb" id="f_bar"></div></div>
-  <div class="pvs"><div class="vw" id="v_bc"></div></div>
-</div><div id="sub_abs" hidden>
-  <div class="card noprt"><div class="ph">CETAK ABSENSI BULANAN</div><div class="fb" id="f_abs"></div></div>
-  <div class="pvs"><div class="vw" id="v_ab"></div></div>
-</div></section>
+<section class="page" id="p_arc" hidden><div class="tabs noprt"><button type="button" data-sub="abs" class="on">Cetak Absensi</button><button type="button" data-sub="bar">Barcode Pegawai</button></div>
+<div id="sub_bar" hidden><div class="tw2 wide">
+  <div class="card noprt slim"><div class="ph">BARCODE PEGAWAI (LANDSCAPE)</div><div class="fb" id="f_bar"></div></div>
+  <div class="card pvc"><div class="pvbar noprt"><button type="button" class="btn p" data-ipp="bar" id="b_bc"></button></div><div class="pvs fixh"><div class="vw" id="v_bc"></div></div></div>
+</div></div>
+<div id="sub_abs"><div class="tw2 wide">
+  <div class="card noprt slim"><div class="ph">CETAK ABSENSI BULANAN</div><div class="fb" id="f_abs"></div></div>
+  <div class="card pvc"><div class="pvbar noprt"><button type="button" class="btn p" data-ipp="abs" id="b_ab3"></button></div><div class="pvs fixh"><div class="vw" id="v_ab"></div></div></div>
+</div></div></section>
 <!-- ========== ABSENSI ========== -->
 
 <!-- ========== PANDUAN ========== -->
 <section class="page" id="p_help" hidden><div class="card"><div class="ph">PANDUAN PENGGUNAAN – SPTJM PRAKTIS</div><div class="fb" style="flex:none;padding-bottom:18px"><p class="note" style="margin:0 0 12px">Klik judul menu untuk membuka atau menutup panduannya.</p><details class="gd"><summary>0. Urutan kerja yang disarankan</summary><div class="gb"><ol>
-<li>Isi <b>Data Sekolah</b> dan <b>Data Kepala Sekolah</b> (cukup sekali, data tersimpan).</li>
-<li>Isi <b>Data Guru</b> (impor Excel atau ketik manual).</li>
-<li>Atur <b>Periode Pencairan</b> (triwulan, tahun, nomor surat).</li>
-<li>Unggah kop surat di <b>Pengaturan</b>.</li>
-<li>Cek pratinjau di <b>Generator SPTJM</b>, lalu cetak SPTJM, surat, barcode, dan absensi.</li>
-</ol><p class="note">Semua perubahan langsung tersimpan otomatis di browser perangkat ini. Data tidak dikirim ke server mana pun.</p></div></details><details class="gd"><summary>1. Dashboard / Generator SPTJM</summary><div class="gb"><ul>
+<li>Buka <b>Import File PDF</b>, unggah PDF SPTJM (mis. dari SIVERA). Data sekolah, kepala sekolah, periode, nomor surat, dan daftar guru terbaca <b>otomatis</b>.</li>
+<li>Langsung tampil <b>SPTJM, Surat Permohonan, dan Absen Kehadiran</b> di halaman yang sama. Lengkapi kolom Kecamatan, NIP, dan Tempat &amp; Tanggal bila perlu, serta unggah kop lembaga.</li>
+<li>Buka <b>Cetak Surat Permohonan</b> untuk mengatur nomor surat, perihal, atau paragraf, lalu cetak.</li>
+<li>Buka <b>Cetak Absen</b> untuk memilih bulan/libur, lalu cetak absensi (atau barcode pegawai).</li>
+</ol><p class="note">Semua perubahan langsung tersimpan otomatis di browser perangkat ini. Data tidak dikirim ke server mana pun.</p></div></details><details class="gd"><summary>1. Dashboard</summary><div class="gb"><ul>
 <li><b>Kartu statistik</b>: Total Guru, Total Usulan (nominal per bulan × 3 bulan), Status Dokumen, dan Periode.</li>
 <li><b>Formulir Data SPTJM</b>: isi Nomor Surat, Triwulan, Tahun, Nama Kepala Sekolah, NPSN, Tempat &amp; Tanggal (klik kolomnya untuk memilih), dan unggah Kop Sekolah. Pratinjau di sebelah kanan berubah langsung.</li>
 <li><b>Pratinjau Dokumen</b>: tombol − dan + untuk memperbesar/memperkecil tampilan; ikon printer untuk mencetak; ikon unduh untuk menyimpan PDF (di dialog cetak pilih tujuan "Simpan sebagai PDF").</li>
-<li><b>Menu Cetak</b>: empat tombol pintas ke Cetak SPTJM, Surat Permohonan, Barcode Pegawai, dan Absensi.</li>
+<li><b>Menu Cetak</b>: tombol pintas ke Cetak SPTJM, Cetak Surat Permohonan, Cetak Absen, dan Barcode Pegawai.</li>
 <li><b>Daftar Guru Penerima Insentif</b>: tabel ringkas; gunakan kotak "Cari nama guru..." untuk menyaring.</li>
 <li>Kosongkan Nomor Surat bila ingin diisi tangan; di cetakan akan muncul titik-titik.</li>
 <li>Pada SPTJM, sisakan ruang di kotak <b>MATERAI Rp 10.000</b> lalu tempel materai asli setelah dicetak.</li>
-</ul></div></details><details class="gd"><summary>2. Data Sekolah</summary><div class="gb"><ul>
-<li>Isi <b>Nama Instansi</b> (muncul di SPTJM, surat, judul absensi, dan judul kartu barcode), <b>NPSN</b>, <b>Nama Kecamatan</b>, serta <b>Tempat &amp; Tanggal</b>.</li>
-<li>Tempat &amp; tanggal dipakai pada tanda tangan SPTJM dan absensi.</li>
-<li>Periksa ejaan nama instansi karena tampil di semua dokumen.</li>
-</ul></div></details><details class="gd"><summary>3. Data Kepala Sekolah</summary><div class="gb"><ul>
-<li>Isi Nama, Jabatan, NIK, No. Rekening, Nama Bank, dan <b>NIP</b> (NIP tampil di bawah nama pada tanda tangan absensi).</li>
-<li>Centang <b>"Masukkan kepala sekolah sebagai baris pertama tabel"</b> bila kepala sekolah juga menerima insentif; ia akan muncul di SPTJM, surat, barcode, dan absensi. Hilangkan centang bila tidak.</li>
-</ul></div></details><details class="gd"><summary>4. Data Guru</summary><div class="gb"><ul>
-<li><b>Impor Excel</b>: klik "Unduh template XLSX", isi mulai baris ke-2 (hapus baris contoh), lalu unggah di "Unggah file .xlsx".</li>
-<li>Kolom template: Nama, NIK, Jabatan, No Rekening, Bank, Nama Di Rekening, Status Keaktifan, Nominal Insentif/Bulan. Jangan ubah nama kolom di baris pertama.</li>
-<li>Format kolom NIK dan No Rekening sebagai <b>teks</b> agar angka 0 di depan tidak hilang. Nominal diisi angka saja, misalnya 100000.</li>
-<li><b>Mode impor</b>: "Ganti seluruh data guru" menghapus data lama; "Tambahkan ke data yang ada" menambah di bawahnya.</li>
-<li><b>Edit manual</b>: ubah isian tiap guru langsung; "Nama di rekening" yang kosong otomatis memakai nama guru; status keaktifan bisa "Aktif" atau "Tidak Aktif".</li>
-<li><b>+ Tambah guru</b> menambah satu baris baru; <b>Hapus</b> menghapus satu guru; <b>Hapus semua guru</b> mengosongkan daftar (ada konfirmasi).</li>
-<li>Sheet "Data Surat" pada template juga dapat mengisi data surat permohonan sekaligus.</li>
-</ul></div></details><details class="gd"><summary>5. Periode Pencairan</summary><div class="gb"><ul>
-<li>Pilih <b>Triwulan</b> (I: Jan–Mar, II: Apr–Jun, III: Jul–Sep, IV: Okt–Des) dan <b>Tahun</b>.</li>
-<li>Pilihan ini otomatis mengubah judul SPTJM, kalimat pernyataan, daftar lampiran surat, dan kartu Periode di dashboard.</li>
-<li>Isi <b>Nomor Surat</b> bila sudah ada.</li>
-</ul></div></details><details class="gd"><summary>6. Generator SPTJM</summary><div class="gb"><ul>
-<li>Membuka halaman yang sama dengan Dashboard. Gunakan untuk memeriksa pratinjau SPTJM sebelum dicetak.</li>
-<li>Tabel berisi nama dan NIK, jabatan, rekening, nominal × 3 bulan, subtotal, status AKTIF, dan <b>Total Nominal Usulan</b>.</li>
-<li>Bila guru banyak, tabel berlanjut ke halaman berikutnya dengan judul kolom diulang.</li>
-</ul></div></details><details class="gd"><summary>7. Cetak Surat</summary><div class="gb"><ul>
-<li>Isi Tempat, Tanggal Surat, Nomor Surat, Sifat, Lampiran, dan <b>Kepada (Yth.)</b>.</li>
-<li>Perihal, kalimat pembuka, daftar lampiran, dan kalimat penutup sudah terisi otomatis menurut periode; ubah hanya jika perlu. Daftar lampiran ditulis satu baris satu butir.</li>
-<li>Tabel guru di surat diambil dari Data Guru. Kop surat diambil dari yang diunggah.</li>
-<li>Klik tombol cetak di halaman ini untuk mencetak surat.</li>
-</ul></div></details><details class="gd"><summary>8. Arsip Dokumen</summary><div class="gb"><p>Terdiri dari dua tab:</p>
+</ul></div></details><details class="gd"><summary>2. Import File PDF</summary><div class="gb"><ul>
+<li>Menu ini berada tepat di bawah Dashboard dan menjadi sumber data seluruh aplikasi. Menu Data Sekolah, Data Kepala Sekolah, dan Generator SPTJM sudah digabung ke sini.</li>
+<li><b>Langkah:</b> (1) pilih <b>File PDF SPTJM</b>; (2) unggah <b>Kop Lembaga</b> bila ada; (3) isi <b>Tempat &amp; Tanggal</b>; (4) lengkapi <b>Kecamatan</b> dan <b>NIP Kepala Sekolah</b> bila perlu; (5) periksa tabel koreksi hasil pembacaan.</li>
+<li>Begitu PDF terbaca, data <b>otomatis diterapkan</b> (tanpa tombol terapkan) ke SPTJM, Surat Permohonan, Absen Kehadiran, Dashboard, dan Barcode. Perubahan pada kolom data atau tabel koreksi langsung memperbarui semua dokumen.</li>
+<li>Pratinjau tampil di sebelah kanan dengan tiga tab: <b>SPTJM</b>, <b>Surat Permohonan</b>, dan <b>Absen Kehadiran</b>. Tombol Cetak SPTJM, Cetak Surat Permohonan, dan Cetak Absen ada tepat di atas pratinjau.</li>
+<li>Baris berjabatan Kepala Sekolah dikenali otomatis sebagai data kepala sekolah. Centang/hilangkan <b>Masukkan kepala sekolah sebagai baris pertama tabel</b> sesuai kebutuhan.</li>
+<li><b>Edit data guru manual</b> membuka tabel koreksi tanpa perlu PDF.</li>
+<li>Hanya PDF berisi teks yang dapat dibaca. PDF hasil scan/foto tidak bisa. Pembaca PDF membutuhkan koneksi internet saat pertama dipakai.</li>
+</ul></div></details><details class="gd"><summary>3. Cetak Surat Permohonan</summary><div class="gb"><ul>
+<li>Redaksi dan format surat <b>sama dengan contoh surat resmi</b> (F4 210 × 330 mm, margin 11 mm, huruf Arial 12): titimangsa, Nomor, Sifat, Lampiran, Perihal, Kepada Yth., identitas pemohon (Nama, Jabatan, Unit Kerja, NPSN, Kecamatan), kalimat pembuka, tabel 6 kolom, daftar lampiran (SPTJM dan Absensi), kalimat penutup, dan tanda tangan.</li>
+<li>Semua isian terisi <b>otomatis</b> dari Import File PDF. Kolom Nomor Surat, Sifat, Lampiran, Kepada Yth., Perihal, dan paragraf bersifat opsional; kosongkan untuk memakai isi bawaan.</li>
+<li>Formulir di kiri, pratinjau di kanan lengkap dengan tombol cetak di atasnya, jadi tidak perlu menggulir halaman.</li>
+</ul></div></details><details class="gd"><summary>4. Cetak Absen</summary><div class="gb"><p>Terdiri dari dua tab: <b>Cetak Absensi</b> (tab pertama) dan <b>Barcode Pegawai</b>. Setelah Import File PDF, absensi otomatis diatur ke bulan-bulan sesuai triwulan SPTJM (pilihan “Sesuai triwulan”).</p>
 <ul>
 <li><b>Barcode Pegawai</b>: isi "Judul kartu" (kosong = nama instansi) dan pilih isi barcode (NIK atau No. rekening). Barcode CODE128 dibuat otomatis; 10 kartu per halaman F4. Kartu dengan data kosong menampilkan "Data barcode kosong". Barcode membutuhkan koneksi internet saat halaman pertama dimuat.</li>
 <li><b>Cetak Absensi</b>: pilih Bulan (atau "Semua bulan" untuk Januari–Desember sekaligus) dan Tahun, isi Kecamatan serta Tempat &amp; Tanggal. Centang kalender libur otomatis (Kaldik Jawa Barat dan libur nasional/cuti bersama) bila diinginkan. Kolom <b>Libur tambahan</b>: satu baris satu libur, contoh <code>2026-03-10, Libur sekolah</code> atau <code>2026-04-06 s.d 2026-04-08, Kegiatan yayasan</code>.</li>
-<li>Absensi berformat landscape F4, 10 orang per halaman; hari Minggu dan libur berwarna merah. Tanda tangan Kepala Sekolah ada di bawah tabel. Opsi kop surat di absensi bersifat pilihan.</li>
-</ul></div></details><details class="gd"><summary>9. Pengaturan</summary><div class="gb"><ul>
+<li>Absensi berformat landscape F4, jumlah baris mengikuti jumlah guru (maksimal 10 orang per halaman); hari Minggu dan libur berwarna merah. Tanda tangan Kepala Sekolah ada di bawah tabel. Opsi kop surat di absensi bersifat pilihan.</li>
+</ul></div></details><details class="gd"><summary>5. Pengaturan</summary><div class="gb"><ul>
 <li><b>Kop surat (gambar)</b>: unggah gambar kop; dipakai di SPTJM, surat, dan (jika dicentang) absensi. Tombol hapus mengembalikan ke tampilan awal.</li>
 <li><b>Barcode validasi</b> dan <b>Teks barcode validasi</b>: gambar dan tulisan di kiri bawah SPTJM (misalnya "SIVERA Divalidasi").</li>
-<li><b>Simpan</b>: menyimpan data dan menampilkan notifikasi. <b>Unduh template XLSX</b> tersedia di sini juga.</li>
+<li><b>Simpan</b>: menyimpan data dan menampilkan notifikasi.</li>
 <li><b>Kembalikan data contoh</b>: menghapus semua isian dan mengembalikan ke data awal. Gunakan dengan hati-hati.</li>
-</ul></div></details><details class="gd"><summary>10. Tips cetak F4 yang presisi</summary><div class="gb"><ul>
+</ul></div></details><details class="gd"><summary>6. Tips cetak F4 yang presisi</summary><div class="gb"><ul>
 <li>Di dialog cetak, pilih ukuran kertas <b>F4/Folio (215 × 330 mm)</b>; jika tidak tersedia, buat ukuran kustom di pengaturan printer.</li>
 <li>Skala/Scale: <b>100% (Default)</b>, jangan "Fit to page". Margin: <b>Default atau None</b>. Aktifkan <b>Background graphics</b> agar warna merah/hijau absensi tercetak.</li>
-<li>Absensi otomatis berorientasi <b>landscape</b>; SPTJM, surat, dan barcode <b>portrait</b>.</li>
+<li>Absensi otomatis berorientasi <b>landscape</b>; SPTJM dan barcode <b>portrait</b>.</li>
 <li>Gunakan Google Chrome atau Microsoft Edge untuk hasil terbaik.</li>
-</ul></div></details><details class="gd"><summary>11. Keamanan data &amp; pemecahan masalah</summary><div class="gb"><ul>
-<li>Data tersimpan di browser (localStorage) pada perangkat ini. Menghapus data situs/riwayat browser akan menghapus data aplikasi. Simpan salinan data guru dalam file Excel.</li>
-<li>Data tidak otomatis pindah antar perangkat atau browser; impor ulang Excel di perangkat baru.</li>
+</ul></div></details><details class="gd"><summary>7. Keamanan data &amp; pemecahan masalah</summary><div class="gb"><ul>
+<li>Data tersimpan di browser (localStorage) pada perangkat ini. Menghapus data situs/riwayat browser akan menghapus data aplikasi. Simpan salinan PDF SPTJM asli agar data guru bisa diimpor ulang.</li>
+<li>Data tidak otomatis pindah antar perangkat atau browser; impor ulang PDF SPTJM di perangkat baru.</li>
 <li>Pratinjau tidak berubah: periksa kolom isian dan muat ulang halaman.</li>
-<li>Barcode atau impor Excel tidak berfungsi: pastikan terhubung internet lalu muat ulang.</li>
+<li>Barcode atau pembaca PDF tidak berfungsi: pastikan terhubung internet lalu muat ulang.</li>
 <li>Hasil cetak terpotong: periksa ukuran kertas F4 dan skala 100%.</li>
 </ul></div></details></div></div></section>
 <!-- ========== PENGATURAN ========== -->
@@ -497,13 +614,14 @@ const KEY='sptjm_v2';
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const TW={1:['Januari','Maret','I'],2:['April','Juni','II'],3:['Juli','September','III'],4:['Oktober','Desember','IV']};
 const DEF={kop:'',bar:'',valt:'SIVERA Divalidasi',nomor:'',tw:'1',thn:'2026',ks:'',jb:'Kepala Sekolah',ins:'',npsn:'',
- ksnik:'',ksnip:'',abkop:false,ksrek:'',ksbank:'',inc:true,tmp:'',tgl:'',s_tmp:'Bekasi',s_tgl:'',s_nomor:'',s_sifat:'Penting',s_lamp:'-',s_perihal:'',s_kepada:'Kepala Dinas Pendidikan Kabupaten Bekasi',s_intro:'',s_list:'',s_penutup:'',
- kec:'',kal:true,hx:'',bln:'12',athn:'2026',bct:'',bcv:'nik',
+ ksnik:'',ksnip:'',abkop:false,ksrek:'',ksbank:'',inc:true,tmp:'',tgl:'',s_tmp:'Bekasi',s_tgl:'',s_nomor:'',s_sifat:'Penting',s_lamp:'',s_perihal:'',s_kepada:'Kepala Dinas Pendidikan Kabupaten Bekasi',s_intro:'',s_list:'',s_penutup:'',
+ kec:'',kal:true,hx:'',bln:'tw',athn:'2026',ksnom:0,bct:'',bcv:'nik',
  gr:[{n:'Siti Aminah, S.Pd',nik:'',j:'Guru PAUD',rek:'',bank:'',an:'',ak:'Aktif',nom:300000},
      {n:'Ahmad Fauzi, S.Pd',nik:'',j:'Guru PAUD',rek:'',bank:'',an:'',ak:'Aktif',nom:300000},
      {n:'Dewi Lestari, S.Pd',nik:'',j:'Guru PAUD',rek:'',bank:'',an:'',ak:'Aktif',nom:300000}]};
-let S,cur='gen',navI=5,Z=1,ZB=1,sub='bar';
+let S,cur='gen',navI=0,Z=1,ZB=1,sub='abs';
 try{S=Object.assign({},JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
+if(S.s_lamp==='-')S.s_lamp='';if(!S.bln)S.bln='tw';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rp=n=>'Rp. '+Number(n||0).toLocaleString('id-ID');
@@ -511,7 +629,7 @@ const rp2=n=>'Rp '+Number(n||0).toLocaleString('id-ID');
 const chunk=(a,n)=>{const r=[];for(let i=0;i<a.length;i+=n)r.push(a.slice(i,i+n));return r.length?r:[[]]};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function tglID(v){if(!v)return '';const [y,m,d]=v.split('-').map(Number);return d+' '+BLN[m-1]+' '+y}
-function rowsAll(){const r=[];if(S.inc&&S.ks)r.push({n:S.ks,nik:S.ksnik,j:S.jb,rek:S.ksrek,bank:S.ksbank,nom:S.gr.length?S.gr[0].nom:100000});return r.concat(S.gr)}
+function rowsAll(){const r=[];if(S.inc&&S.ks)r.push({n:S.ks,nik:S.ksnik,j:S.jb,rek:S.ksrek,bank:S.ksbank,nom:S.ksnom||(S.gr.length?S.gr[0].nom:100000)});return r.concat(S.gr)}
 const kopH=()=>S.kop?`<img src="${S.kop}" alt="Kop surat">`:LOGO;
 
 const LOGO='<div class="lg noprint"><svg width="62" height="78" viewBox="0 0 60 76"><path d="M4 6h52v34c0 18-14 28-26 34C18 68 4 58 4 40z" fill="#f6c335"/><path d="M8 10h44v12H8z" fill="#2e9e44"/><path d="M8 22h44v10H8z" fill="#e53935"/><path d="M8 32h44v8c0 14-10 22-22 28C18 62 8 54 8 40z" fill="#1976d2"/></svg><svg width="84" height="76" viewBox="0 0 92 88"><path d="M30 28h32l-4-8h-24zM36 20l10-16 10 16M24 36h44" stroke="#0c3290" fill="none" stroke-width="3"/><circle cx="28" cy="58" r="22" fill="#f5c400"/><circle cx="28" cy="58" r="10" fill="#fff"/><circle cx="64" cy="58" r="22" fill="#2ea043"/><circle cx="64" cy="58" r="10" fill="#fff"/></svg></div>';
@@ -526,49 +644,62 @@ const TWO='<option value="1">Triwulan I (Januari – Maret)</option><option valu
 const YRS=Array.from({length:9},(_,i)=>`<option>${2024+i}</option>`).join('');
 const TT=`<div class="fr"><label>Tempat &amp; Tanggal</label><div class="inp tt1"><i>${ic('cal',16)}</i><input data-d="tt" readonly placeholder="Pilih tempat dan tanggal..." style="cursor:pointer"><div class="pop" hidden><input data-k="tmp" placeholder="Tempat, mis. Bekasi"><input data-k="tgl" type="date"></div></div></div>`;
 $('f_gen').innerHTML=row('Nomor Surat','nomor','file','text','Masukkan nomor surat...')+sel('Triwulan','tw','cal',TWO)+sel('Tahun','thn','cal',YRS)+row('Nama Kepala Sekolah','ks','user','text','Masukkan nama kepala sekolah...')+row('NPSN','npsn','shield','text','Masukkan NPSN...')+TT+`<div class="fr"><label>Kop Sekolah</label><div class="inp"><i>${ic('file',16)}</i><input type="file" id="kopg" accept="image/*" title="Unggah gambar kop surat"></div></div><button type="button" class="btn p sv" id="sv" style="margin-top:12px">${ic('save',22)} Simpan Data</button>`;
-$('f_school').innerHTML=row('Nama Instansi','ins','school')+row('NPSN','npsn','shield')+row('Nama Kecamatan','kec','pin','text','mis. Bekasi Timur')+TT;
-$('f_head').innerHTML=row('Nama Kepala Sekolah','ks','user')+row('Jabatan','jb','user')+row('NIK','ksnik','hash')+row('NIP','ksnip','hash','text','mis. 1608036010860001')+row('No. Rekening','ksrek','bank')+row('Nama Bank','ksbank','bank')+'<label class="chk"><input type="checkbox" data-k="inc"> Masukkan kepala sekolah sebagai baris pertama tabel (SPTJM, barcode &amp; absensi)</label>';
-$('f_period').innerHTML=sel('Triwulan','tw','cal',TWO)+sel('Tahun','thn','cal',YRS)+row('Nomor Surat','nomor','file','text','kosongkan untuk titik-titik');
 $('f_bar').innerHTML=row('Judul kartu','bct','file','text','kosongkan = nama instansi')+sel('Isi barcode','bcv','hash','<option value="nik">NIK</option><option value="rek">No. rekening</option>')+`<p class="note">Barcode (CODE128) dibuat otomatis dari data guru, 10 kartu landscape per halaman A4.</p><button type="button" class="btn p prn" style="margin-top:10px">${ic('print',16)} Cetak Barcode</button>`;
-$('f_abs').innerHTML=sel('Bulan','bln','cal','')+sel('Tahun','athn','cal',YRS)+row('Nama Kecamatan','kec','pin','text','mis. Bekasi Timur')+TT+`<label class="chk" style="margin:0 0 8px"><input type="checkbox" data-k="kal"> Tandai otomatis libur sesuai Kalender Pendidikan Jawa Barat &amp; libur nasional/cuti bersama (2026–2027)</label><div class="fr"><label>Libur tambahan</label><div class="inp ta"><i>${ic('edit',16)}</i><textarea data-k="hx" placeholder="Satu baris satu libur. Contoh:&#10;2026-03-10, Libur sekolah&#10;2026-04-06 s.d 2026-04-08, Kegiatan yayasan"></textarea></div></div><p class="note">Pilih “Semua bulan” untuk membuat absensi Januari–Desember sekaligus. Kop surat diatur di menu Pengaturan.</p><label class="chk" style="margin:0 0 8px"><input type="checkbox" data-k="abkop"> Tampilkan kop surat di atas judul absensi (jika kop sudah diunggah)</label><button type="button" class="btn p prn" style="margin-top:10px">${ic('print',16)} Cetak Absensi</button>`;
+$('f_abs').innerHTML=sel('Bulan','bln','cal','')+sel('Tahun','athn','cal',YRS)+row('Nama Kecamatan','kec','pin','text','mis. Bekasi Timur')+TT+`<label class="chk" style="margin:0 0 8px"><input type="checkbox" data-k="kal"> Tandai otomatis libur sesuai Kalender Pendidikan Jawa Barat &amp; libur nasional/cuti bersama (2026–2027)</label><div class="fr"><label>Libur tambahan</label><div class="inp ta"><i>${ic('edit',16)}</i><textarea data-k="hx" placeholder="Satu baris satu libur. Contoh:&#10;2026-03-10, Libur sekolah&#10;2026-04-06 s.d 2026-04-08, Kegiatan yayasan"></textarea></div></div><p class="note">Pilih “Sesuai triwulan” untuk 3 bulan periode SPTJM, atau “Semua bulan” untuk membuat absensi Januari–Desember sekaligus. Kop surat diatur di menu Pengaturan.</p><label class="chk" style="margin:0 0 8px"><input type="checkbox" data-k="abkop"> Tampilkan kop surat di atas judul absensi (jika kop sudah diunggah)</label><button type="button" class="btn p prn" style="margin-top:10px">${ic('print',16)} Cetak Absensi</button>`;
 const ta=(l,k,i,ph)=>`<div class="fr full"><label>${l}</label><div class="inp ta"><i>${ic(i,16)}</i><textarea data-k="${k}" placeholder="${ph}"></textarea></div></div>`;
-$('ph_l').innerHTML=ic('file')+' CETAK SURAT PERMOHONAN PENCAIRAN INSENTIF';
-$('f_let').innerHTML='<div class="g2">'+row('Tempat','s_tmp','pin')+`<div class="fr"><label>Tanggal Surat</label><div class="inp"><i>${ic('cal',16)}</i><input data-k="s_tgl" type="date"></div></div>`+row('Nomor Surat','s_nomor','file','text','mis. 017/TKIT.BAJA/XII/2026')+row('Sifat','s_sifat','file')+row('Lampiran','s_lamp','file')+row('Kepada (Yth.)','s_kepada','user')+row('Nama Kepala Sekolah','ks','user')+row('Jabatan','jb','user')+row('Unit Kerja','ins','school')+row('NPSN','npsn','shield')+row('Kecamatan','kec','pin')+sel('Triwulan','tw','cal',TWO)+sel('Tahun','thn','cal',YRS)+`<div class="fr"><label>Kop Sekolah</label><div class="inp"><i>${ic('file',16)}</i><input type="file" id="kopl" accept="image/*"></div></div><div class="fr"><label>Impor Excel</label><div class="inp"><i>${ic('dl',16)}</i><input type="file" class="impf" accept=".xlsx,.xls"></div></div>`+row('Perihal','s_perihal','file','text','kosongkan = otomatis sesuai triwulan').replace('class="fr"','class="fr full"')+ta('Paragraf pembuka','s_intro','edit','kosongkan = teks otomatis')+ta('Daftar lampiran (satu baris satu item)','s_list','edit','kosongkan = SPTJM + Absensi triwulan otomatis')+ta('Paragraf penutup','s_penutup','edit','kosongkan = teks otomatis')+'</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn p prn">'+ic('print',16)+' Cetak Surat</button><button type="button" class="btn" id="tpl2">'+ic('dl',16)+' Unduh Template XLSX</button><button type="button" class="btn" id="rkopl">Hapus kop</button></div><p class="note imsg">Template XLSX berisi sheet Data Pegawai &amp; Data Surat. Isi lalu impor lewat kolom “Impor Excel” (daftar guru memakai mode impor di menu Data Guru). Tabel guru diambil dari menu Data Guru.</p>';
 $('f_set').innerHTML=`<div class="fr"><label>Kop surat (gambar)</label><div class="inp"><input type="file" id="kopf" accept="image/*"></div></div><div class="fr"><label>Barcode validasi</label><div class="inp"><input type="file" id="barf" accept="image/*"></div></div>`+row('Teks barcode validasi','valt','file')+`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn" id="rkop">Hapus kop</button><button type="button" class="btn" id="rbar">Hapus barcode</button><button type="button" class="btn" id="rst">Kembalikan data contoh</button></div>`;
-document.querySelector('#f_abs select[data-k="bln"]').innerHTML='<option value="0">Semua bulan (Januari–Desember)</option>'+BLN.map((b,i)=>`<option value="${i+1}">${b}</option>`).join('');
+$('ph_sr').innerHTML=ic('file')+' CETAK SURAT PERMOHONAN';
+$('f_sr').innerHTML=`<p class="note" style="margin:0 0 12px">Surat permohonan <b>terisi otomatis</b> dari hasil Import File PDF (instansi, NPSN, kepala sekolah, periode, daftar guru, dan total usulan). Redaksi dan format mengikuti contoh surat resmi. Kolom di bawah bersifat opsional: kosongkan untuk memakai isi bawaan. Tempat &amp; tanggal sama dengan yang diisi di menu Import File PDF.</p><div class="g2">`+row('Nomor Surat','s_nomor','file','text','Masukkan nomor surat permohonan...')+row('Sifat','s_sifat','file')+row('Lampiran','s_lamp','file','text','kosong = -')+TT+row('Kepada Yth.','s_kepada','user')+row('Perihal','s_perihal','file','text','kosong = sesuai contoh surat (otomatis triwulan)')+ta('Paragraf pembuka','s_intro','edit','Kosongkan untuk teks otomatis...')+ta('Paragraf penutup','s_penutup','edit','Kosongkan untuk teks otomatis...')+`</div>`;
+$('ph_i').innerHTML=ic('dl')+' IMPORT FILE PDF – RAPIKAN &amp; INTEGRASIKAN OTOMATIS';
+$('f_imp').innerHTML=`<p class="note" style="margin:0 0 12px">Unggah PDF SPTJM (PDF berisi teks, mis. hasil unduhan SIVERA). Data surat, sekolah, kepala sekolah, dan daftar guru dibaca <b>otomatis</b>, lalu langsung tampil sebagai <b>SPTJM, Surat Permohonan, dan Absen Kehadiran</b> di bawah, sekaligus terhubung ke Dashboard, Cetak Surat Permohonan, dan Cetak Absen. Periksa dan koreksi bila perlu; semua dokumen ikut berubah.</p><div class="g2"><div class="fr"><label for="ipdf">File PDF SPTJM</label><div class="inp"><i>${ic('dl',16)}</i><input type="file" id="ipdf" accept=".pdf,application/pdf"></div></div><div class="fr"><label for="kopi">Kop Lembaga</label><div class="inp"><i>${ic('file',16)}</i><input type="file" id="kopi" accept="image/*" title="Unggah gambar kop lembaga"></div></div><div class="fr"><label for="ipnom">Nomor Surat SPTJM</label><div class="inp"><i>${ic('file',16)}</i><input id="ipnom" type="text" placeholder="Masukkan nomor surat..." autocomplete="off"></div></div>${TT}${sel('Triwulan','tw','cal',TWO)}${sel('Tahun','thn','cal',YRS)}${row('Nama Instansi','ins','school')}${row('NPSN','npsn','shield')}${row('Nama Kecamatan','kec','pin','text','mis. Bekasi Timur')}${row('Nama Kepala Sekolah','ks','user')}${row('Jabatan','jb','user')}${row('NIP Kepala Sekolah','ksnip','hash','text','mis. 1608036010860001')}<label class="chk full"><input type="checkbox" data-k="inc"> Masukkan kepala sekolah sebagai baris pertama tabel (SPTJM, surat, barcode &amp; absen)</label></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn" id="imanual">${ic('edit',16)} Edit data guru manual</button><button type="button" class="btn" id="rkopi">Hapus kop</button><button type="button" class="btn p" id="ipsave">${ic('check',16)} Simpan</button><button type="button" class="btn p" id="ipprn">${ic('print',16)} Cetak SPTJM (F4)</button></div><p class="note imsgp" id="imsgp0" style="margin-top:10px"></p>`;
+document.querySelector('#f_abs select[data-k="bln"]').innerHTML='<option value="tw">Sesuai triwulan (3 bulan)</option><option value="0">Semua bulan (Januari–Desember)</option>'+BLN.map((b,i)=>`<option value="${i+1}">${b}</option>`).join('');
 $('ph1').innerHTML=ic('edit')+' FORMULIR DATA SPTJM';$('ph2').innerHTML=ic('eye')+' PRATINJAU DOKUMEN';
 $('ph3').innerHTML=ic('users')+' DAFTAR GURU PENERIMA INSENTIF<span class="q">'+ic('search',16)+'<input id="q" placeholder="Cari nama guru..."></span>';
 $('bigic').innerHTML=ic('fcheck',42);$('si1').innerHTML=ic('users',30);$('si3').innerHTML=ic('check',30);$('si4').innerHTML=ic('cal',28);
 $('pr1').innerHTML=ic('print',20);$('pr2').innerHTML=ic('dl',20);
 
 /* ---------- navigasi ---------- */
-const NAV=[['gen','home','Dashboard'],['school','school','Data Sekolah'],['head','user','Data Kepala Sekolah'],['teach','users','Data Guru'],['period','cal','Periode Pencairan'],['gen','fcheck','Generator SPTJM'],['let','file','Cetak Surat'],['arc','folder','Arsip Dokumen'],['set','gear','Pengaturan'],['help','file','Panduan']];
+const NAV=[['gen','home','Dashboard'],['imp','dl','Import File PDF'],['srt','file','Cetak Surat Permohonan'],['arc','print','Cetak Absen'],['set','gear','Pengaturan'],['help','fcheck','Panduan']];
 $('nav').insertAdjacentHTML('afterbegin',NAV.map((n,i)=>`<a data-i="${i}">${ic(n[1],24)}<span>${n[2]}</span></a>`).join(''));
 function go(i){navI=i;cur=NAV[i][0];
   document.querySelectorAll('.page').forEach(e=>e.hidden=e.id!=='p_'+cur);
-  document.querySelectorAll('#nav a').forEach(a=>{const j=+a.dataset.i;a.classList.toggle('on',j===navI&&!(cur==='gen'&&j===0));a.classList.toggle('o0',cur==='gen'&&j===0)});
-  if(cur==='gen'&&navI===0)document.querySelector('#nav a[data-i="5"]').classList.add('on');
-  try{render()}catch(e){console.error(e)}fit();window.scrollTo(0,0)}
+  document.querySelectorAll('#nav a').forEach(a=>{const j=+a.dataset.i;a.classList.toggle('on',j===navI);a.classList.remove('o0')});
+  try{render()}catch(e){console.error(e)}fit();window.scrollTo(0,['imp','srt','arc'].includes(cur)?document.querySelector('.shell').offsetTop:0)}
 document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>go(+a.dataset.i));
 function setZ(z){Z=Math.max(.5,Math.min(2.5,z));$('zw').style.zoom=Z*ZB;$('zv').textContent=Math.round(Z*100)+'%'}
 function fit(){const w=$('pvb').clientWidth;if(w>50){ZB=Math.min(1,(w*.57)/813);if(innerWidth<=1150)ZB=(w-24)/813;setZ(1)}}
 $('zm').onclick=()=>setZ(Z-.25);$('zp').onclick=()=>setZ(Z+.25);window.addEventListener('resize',fit);
 
 /* ---------- SPTJM ---------- */
+function fitOne(art){
+  const w=art&&art.querySelector('.fit');if(!w)return;
+  w.style.zoom=1;w.className='fit';
+  const ref=document.createElement('div');
+  ref.style.cssText='position:absolute;left:-9999px;top:0;width:1px;height:296mm;visibility:hidden';
+  art.appendChild(ref);const avail=ref.getBoundingClientRect().height;ref.remove();
+  if(!(avail>50))return;
+  const H=()=>w.getBoundingClientRect().height;
+  /* 1) rapatkan jarak antar bagian (ukuran huruf tetap) */
+  for(const c of ['','t1','t2']){w.className=('fit '+c).trim();if(H()<=avail)return}
+  /* 2) bila masih kurang, perkecil sedikit; terlalu banyak baris = lanjut ke halaman berikutnya */
+  let z=1;while(H()>avail&&z>0.8){z=Math.round((z-0.02)*100)/100;w.style.zoom=z}
+  if(H()>avail){w.style.zoom=1;w.className='fit'}
+}
 function renderSP(){
   const t=TW[S.tw]||TW[1];
   $('kop').innerHTML=kopH();
   $('jdl').innerHTML=`Surat Pernyataan Tanggung Jawab Mutlak (SPTJM)<br>Pencairan Triwulan ${t[2]} Tahun ${esc(S.thn)}`;
-  $('nmr').innerHTML=S.nomor?`Nomor: <span>${esc(S.nomor)}</span>`:'Nomor: ......................................................';
+  $('nmr').innerHTML=S.nomor?`Nomor: <span>${esc(S.nomor)}</span>`:'Nomor: ........................................................';
   const dots='..............................';$('v_ks').textContent=S.ks||dots;$('v_jb').textContent=S.jb;$('v_ins').textContent=S.ins||dots;$('v_npsn').textContent=S.npsn||dots;
   $('p1').textContent=`Menyatakan dengan sesungguhnya bahwa data Guru yang kami ajukan untuk mendapatkan Pencairan Tunjangan Insentif Guru PAUD Swasta Triwulan ${t[2]} (${t[0]} s.d ${t[1]}) ${S.thn} adalah benar-benar Aktif mengajar pada semester berjalan dengan sah dan sesuai dengan dokumen fisik serta kondisi riil di lapangan.`;
   $('dh').textContent=`Daftar Guru Aktif Penerima Insentif Triwulan ${t[2]} (${t[0]} s.d ${t[1]}) Tahun ${S.thn}:`;
   let tot=0;
   $('tb').innerHTML=rowsAll().map((g,i)=>{const sub=g.nom*3;tot+=sub;
-    return `<tr><td>${i+1}</td><td class="nm">${esc(g.n)}<small>NIK: ${esc(g.nik)||'-'}</small></td><td>${esc(g.j)}</td><td class="rk">${esc(g.rek)||'-'}<small>${esc(g.bank)}</small></td><td class="n">${rp(g.nom)} x 3 Bulan</td><td class="n2">${rp(sub)},–</td><td class="stt">AKTIF</td></tr>`}).join('')
-    +`<tr class="tot"><td colspan="5" class="lb">TOTAL NOMINAL USULAN:</td><td colspan="2" class="v">${rp(tot)},–</td></tr>`;
+    return `<tr><td>${i+1}</td><td class="nm">${esc(g.n)}<small>NIK: ${esc(g.nik)||'-'}</small></td><td>${esc(g.j)}</td><td class="rk">${esc(g.rek)||'-'}<small>${esc(g.bank)}</small></td><td class="n">${rp(g.nom)} x 3 Bulan</td><td class="n2">${rp(sub)},-</td><td class="stt">AKTIF</td></tr>`}).join('')
+    +`<tr class="tot"><td colspan="5" class="lb">TOTAL NOMINAL USULAN:</td><td colspan="2" class="v">${rp(tot)},-</td></tr>`;
   $('val').innerHTML=(S.bar?`<img src="${S.bar}" alt="Barcode validasi">`:'<div class="ph2"></div>')+esc(S.valt);
   $('tt').textContent=`${S.tmp||'Bekasi'}, ${S.tgl?tglID(S.tgl):'.................. '+S.thn}`;$('jb2').textContent=S.jb;$('nm2').textContent=S.ks||'(Nama Kepala Sekolah)';
+  fitOne($('paper'));
   /* kartu & tabel dashboard */
   const t2=TW[S.tw]||TW[1],r=rowsAll();
   $('cy').innerHTML=ic('cal',18)+' Tahun '+esc(S.thn);$('ct').innerHTML=ic('cal',18)+' Triwulan '+t2[2];
@@ -590,30 +721,6 @@ function renderBC(){
   document.querySelectorAll('#v_bc svg.bsv').forEach(s=>{try{JsBarcode(s,s.dataset.v,{format:'CODE128',width:1.6,height:62,displayValue:true,fontSize:13,margin:0,background:'transparent'})}catch(e){}});
 }
 
-/* ---------- Surat ---------- */
-function renderLT(){
-  const t=TW[S.tw]||TW[1],dots='..............................',tg=S.s_tgl?tglID(S.s_tgl):'..................';
-  const per=`Triwulan ${t[2]} ( ${t[0]} s.d ${t[1]})`;
-  const perihal=S.s_perihal||`Surat Permohonan Pencairan Insentif Guru PAUD (TK, KB, SPS, TPA) Di Sekolah Swasta Tahun ${S.thn} ${per}`;
-  const intro=S.s_intro||`Dengan ini bermaksud mengajukan Permohonan Pencairan Insentif Guru PAUD di Sekolah Swasta di lingkungan Dinas Pendidikan Kabupaten Bekasi Tahun ${S.thn}.`;
-  const pen=S.s_penutup||'Saya menjamin dan bertanggungjawab atas permohonan Pembayaran tersebut sesuai dengan ketentuan yang berlaku. Demikian surat permohonan ini kami sampaikan. Atas perhatian dan kerjasamanya kami haturkan terima kasih.';
-  const ls=(S.s_list.trim()?S.s_list:`SPTJM\nAbsensi Bulan ${t[0]} s.d ${t[1]} Tahun ${S.thn} (Triwulan ${t[2]})`).split('\n').filter(x=>x.trim());
-  const L=(a,b)=>`<tr><td>${a}</td><td>:</td><td>${b}</td></tr>`;
-  const rows=rowsAll().map((g,i)=>`<tr><td class="c">${i+1}</td><td>${esc(g.n)}</td><td>${esc(g.j)}</td><td>${esc(g.bank)||''}<br>${esc(g.rek)||'-'}</td><td>${esc(g.an||g.n)}</td><td class="c">${esc(g.ak||'Aktif')}</td></tr>`).join('');
-  $('v_let').innerHTML=`<article class="paper lt"><div class="kop">${kopH()}</div>
-  <div>${esc(S.s_tmp||'Bekasi')}, ${tg}</div>
-  <table class="lk" style="margin-top:6px">${L('Nomor',S.s_nomor?esc(S.s_nomor):dots)+L('Sifat',esc(S.s_sifat))+L('Lampiran',esc(S.s_lamp))+L('Perihal',esc(perihal))}</table>
-  <div style="margin-top:12px">Kepada<br>Yth. ${esc(S.s_kepada)}<br>di Tempat</div>
-  <p style="margin-top:14px">Yang bertanda tangan dibawah ini :</p>
-  <table class="lk">${L('Nama','<b>'+esc(S.ks||dots)+'</b>')+L('Jabatan',esc(S.jb))+L('Unit Kerja',esc(S.ins||dots))+L('NPSN',esc(S.npsn||dots))+L('Kecamatan',esc(S.kec||dots))}</table>
-  <p>${esc(intro)}</p>
-  <table class="t"><thead><tr><th style="width:5%">No</th><th>Nama</th><th>Jabatan</th><th>Nama Bank<br>No Rekening</th><th>Nama Di Rekening</th><th style="width:11%">Ket. Aktif/<br>Tidak Aktif</th></tr></thead><tbody>${rows}</tbody></table>
-  <p>Sebagai bahan pertimbangan untuk melengkapi permohonan diatas, Bersama ini kami lampirkan beberapa dokumen, diantaranya :</p>
-  <ol>${ls.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
-  <p>${esc(pen)}</p>
-  <div class="sgn">${esc(S.s_tmp||'Bekasi')}, ${tg}<br>${esc(S.jb)}<div style="height:64px"></div><u>${esc(S.ks||'(Nama Kepala Sekolah)')}</u></div></article>`;
-  const w=$('v_let').parentElement.clientWidth-16;$('v_let').style.zoom=Math.max(.4,Math.min(1,w/813));
-}
 /* ---------- Absensi ---------- */
 const NAS={'2025-12-25':'Natal','2026-01-01':'Tahun Baru 2026 Masehi','2026-01-16':'Isra Mikraj','2026-02-17':'Tahun Baru Imlek','2026-03-19':'Hari Suci Nyepi','2026-03-21':'Idulfitri 1447 H','2026-03-22':'Idulfitri 1447 H','2026-04-03':'Wafat Yesus Kristus','2026-04-05':'Paskah','2026-05-01':'Hari Buruh','2026-05-14':'Kenaikan Yesus Kristus','2026-05-27':'Iduladha 1447 H','2026-05-31':'Waisak','2026-06-01':'Hari Lahir Pancasila','2026-06-16':'Tahun Baru Islam 1448 H','2026-08-17':'Proklamasi Kemerdekaan','2026-08-25':'Maulid Nabi','2026-12-25':'Natal',
 '2027-01-01':'Tahun Baru 2027 Masehi','2027-01-05':'Isra Mikraj','2027-02-06':'Tahun Baru Imlek','2027-03-08':'Hari Suci Nyepi','2027-03-10':'Idulfitri 1448 H','2027-03-11':'Idulfitri 1448 H','2027-03-26':'Wafat Yesus Kristus','2027-03-28':'Paskah','2027-05-01':'Hari Buruh','2027-05-06':'Kenaikan Yesus Kristus','2027-05-17':'Iduladha 1448 H','2027-05-20':'Waisak','2027-06-01':'Hari Lahir Pancasila','2027-06-06':'Tahun Baru Islam 1449 H','2027-08-15':'Maulid Nabi','2027-08-17':'Proklamasi Kemerdekaan','2027-12-25':'Natal','2027-12-26':'Isra Mikraj'};
@@ -628,9 +735,9 @@ function dayInfo(y,m,d,X){const k=`${y}-${p2(m)}-${p2(d)}`,w=new Date(y,m-1,d).g
   if(S.kal!==false){if(NAS[k])o.h=NAS[k];else if(CBS[k])o.h='Cuti bersama '+CBS[k];else for(const s of SEK)if(k>=s[0]&&k<=s[1]){o.h=s[2];break}}
   return o}
 const rng=a=>{const r=[];let s=a[0],p=a[0];for(let i=1;i<=a.length;i++){if(a[i]===p+1){p=a[i];continue}r.push(s===p?s:s+'–'+p);s=p=a[i]}return r.join(', ')};
-function renderAB(){
-  const y=+S.athn||2026,ms=S.bln==='0'?[1,2,3,4,5,6,7,8,9,10,11,12]:[+S.bln||1],rows=rowsAll(),parts=chunk(rows,10),X=hxList();let h='';
-  const kopOn=!!(S.abkop&&S.kop),PR=10;
+function renderAB(ids){ids=ids||['v_ab'];
+  const y=(S.bln==='tw'?+S.thn:+S.athn)||2026,ms=S.bln==='0'?[1,2,3,4,5,6,7,8,9,10,11,12]:S.bln==='tw'?[1,2,3].map(k=>((+S.tw||1)-1)*3+k):[+S.bln||1],rows=rowsAll(),parts=chunk(rows,10),X=hxList();let h='';
+  const kopOn=!!(S.abkop&&S.kop);
   ms.forEach(m=>{
     const dim=new Date(y,m,0).getDate(),inf=[null],grp=[];
     for(let d=1;d<=dim;d++){const o=dayInfo(y,m,d,X);o.sun=new Date(y,m-1,d).getDay()===0;inf.push(o);
@@ -641,111 +748,235 @@ function renderAB(){
     const tgl=(ms.length===1&&S.tgl)?tglID(S.tgl):`${dim} ${BLN[m-1]} ${y}`;
     const ttl=`<div class="ah"><div>DAFTAR HADIR TENAGA PENDIDIK &amp; KEPENDIDIKAN</div><div>${S.ins?esc(S.ins):'..............................'}</div><div>BULAN ${BLN[m-1]} TAHUN ${y}</div></div>`;
     parts.forEach((c,pi)=>{
-      const off=pi*PR;let body='';
+      const PR=Math.max(1,c.length),rh=Math.round(Math.min(22,Math.max(kopOn?8.5:11,60/PR))*10)/10;let body='';
       for(let i=0;i<PR;i++){const g=c[i];let cells='';
         grp.forEach(q=>{
           if(q.t==='n'){cells+='<td></td>';return}
           if(i>0)return;
           const len=q.e-q.s+1;
-          if(q.t==='h')cells+=`<td class="rd hl${len>=5?' hz':''}" colspan="${len}" rowspan="${PR}" title="${esc(inf[q.s].h)}"><span>${esc(q.lb)}</span></td>`;
+          if(q.t==='h')cells+=`<td class="rd hl${len>=5?' hz':''}" colspan="${len}" rowspan="${PR}" title="${esc(inf[q.s].h)}"><span${len>=5?'':` style="max-height:${(PR*rh-3).toFixed(1)}mm"`}>${esc(q.lb)}</span></td>`;
           else cells+=`<td class="rd" rowspan="${PR}"></td>`});
         body+=`<tr><td class="nm">${g?esc(g.n):''}</td><td class="jb">${g?esc(g.j):''}</td>${cells}</tr>`}
       h+=`<article class="paper ab${kopOn?' hk':''}">${kopOn?`<div class="kop">${kopH()}</div>`:''}${ttl}
-      <table class="ta"><colgroup><col style="width:56mm"><col style="width:34mm"></colgroup>
+      <table class="ta" style="--rh:${rh}mm"><colgroup><col style="width:56mm"><col style="width:34mm"></colgroup>
       <thead><tr><th class="hd" rowspan="2">Nama Lengkap</th><th class="hd" rowspan="2">Jabatan</th><th class="hd" colspan="${dim}">Tanggal</th></tr><tr>${hd}</tr></thead>
       <tbody>${body}</tbody></table>
       <div class="sgn2"><div>${esc(S.tmp||S.kec||'Bekasi')}, ${esc(tgl)}</div><div>${esc(S.jb)}</div><div class="sp"></div><div class="nama">${esc(S.ks)||'(Nama Kepala Sekolah)'}</div>${S.ksnip?`<div>NIP ${esc(S.ksnip)}</div>`:''}</div>
       </article>`;
     });
   });
-  $('v_ab').innerHTML=h;
-  const w=$('v_ab').parentElement.clientWidth-16;$('v_ab').style.zoom=Math.max(.4,Math.min(1,w/1247));
+  ids.forEach(id=>{const e=$(id);if(!e)return;e.innerHTML=h;const w=e.parentElement.clientWidth-16;e.style.zoom=Math.max(.4,Math.min(1,w/1247))});
 }
-function render(){renderSP();if(cur==='let')renderLT();if(cur==='arc'){if(sub==='bar')renderBC();else renderAB()}}
 
-/* ---------- Data guru ---------- */
-function glist(){
-  $('gl').innerHTML=S.gr.map((g,i)=>`<div class="gr" data-i="${i}">
-   <div class="h"><span>Guru ${i+1}</span><button type="button" data-del="${i}">Hapus</button></div>
-   <label>Nama</label><input data-g="n" value="${esc(g.n)}">
-   <label>NIK</label><input data-g="nik" value="${esc(g.nik)}">
-   <div class="r2"><div><label>Jabatan</label><input data-g="j" value="${esc(g.j)}"></div><div><label>Nominal/bulan (Rp)</label><input data-g="nom" type="number" min="0" value="${g.nom}"></div></div>
-   <div class="r2"><div><label>No. rekening</label><input data-g="rek" value="${esc(g.rek)}"></div><div><label>Bank</label><input data-g="bank" value="${esc(g.bank)}"></div></div>
-   <div class="r2"><div><label>Nama di rekening</label><input data-g="an" value="${esc(g.an)}" placeholder="kosong = nama guru"></div><div><label>Status keaktifan</label><input data-g="ak" value="${esc(g.ak||'Aktif')}"></div></div>
-  </div>`).join('')||'<p class="note">Belum ada guru.</p>';
+/* ---------- Surat Permohonan (format sama dengan file Word contoh) ---------- */
+function renderSR(ids){
+  const t=TW[S.tw]||TW[1],rows=rowsAll(),dots='..............................',tm=S.tmp||'Bekasi',U=x=>esc(String(x||'').toUpperCase());
+  const per=S.s_perihal||`Surat Permohonan Pencairan Insentif Guru PAUD (TK, KB, SPS, TPA) Di Sekolah Swasta Tahun ${S.thn} Triwulan ${t[2]} ( ${t[0]} s.d ${t[1]} )`;
+  const kpd=S.s_kepada||'Kepala Dinas Pendidikan Kabupaten Bekasi',lamp=S.s_lamp||'-',sif=S.s_sifat||'Penting';
+  const intro=S.s_intro||`Dengan ini bermaksud mengajukan Permohonan Pencairan Insentif Guru PAUD di Sekolah Swasta di lingkungan Dinas Pendidikan Kabupaten Bekasi Tahun ${S.thn}.`;
+  const pen=S.s_penutup||'Saya menjamin dan bertanggungjawab atas permohonan Pembayaran tersebut sesuai dengan ketentuan yang berlaku. Demikian surat permohonan ini kami sampaikan. Atas perhatian dan kerjasamanya kami haturkan terima kasih.';
+  const dp=S.tgl?S.tgl.split('-').map(Number):null;
+  const top=dp?`${esc(tm)},&nbsp; ${p2(dp[2])} ${BLN[dp[1]-1]}&nbsp;&nbsp;&nbsp;${dp[0]}`:`${esc(tm)},&nbsp; ..........&nbsp;&nbsp;&nbsp;${esc(S.thn)}`;
+  const bot=`${esc(tm)}, ${S.tgl?esc(tglID(S.tgl)):'.................. '+esc(S.thn)} `;
+  const J='text-align:justify;padding-left:8.89mm;padding-right:6.2mm;text-indent:15mm';
+  const fld=(l,v,b)=>`<div style="padding-left:8.89mm;line-height:15.87pt"><span class="lb" style="width:23.6mm">${l}</span>: ${b?'<b>'+v+'</b>':v}</div>`;
+  const tr=rows.map((g,i)=>`<tr><td>${i+1}</td><td class="nm">${U(g.n)}</td><td>${esc(g.j)}</td><td class="bk">${esc(g.bank)}<br>${esc(g.rek)}</td><td>${U(g.an||g.n)}</td><td>${esc(g.ak||'Aktif')}</td></tr>`).join('');
+  const h=`<article class="paper sr"><div class="kop"${S.kop?'':' style="height:31.3mm;overflow:hidden"'}>${kopH()}</div>
+<div style="margin-left:120mm;margin-top:8.4pt;white-space:pre">${top}</div>
+<div style="height:13.5pt"></div>
+<div style="padding-left:6.35mm;line-height:13.2pt"><span class="lb" style="width:27.55mm">Nomor</span>: ${S.s_nomor?esc(S.s_nomor):'........................................'}</div>
+<div style="padding-left:6.35mm;line-height:13.2pt"><span class="lb" style="width:27.55mm">Sifat</span>: ${esc(sif)}</div>
+<div style="padding-left:6.35mm;margin-top:.2pt"><span class="lb" style="width:27.55mm">Lampiran</span>: ${esc(lamp)}</div>
+<div style="padding-left:36.4mm;padding-right:9.7mm;text-indent:-30mm;margin-top:.4pt"><span class="lb" style="width:27.5mm">Perihal</span>: ${esc(per)}</div>
+<div style="padding-left:8.89mm;margin-top:12.65pt">Kepada</div>
+<div style="padding-left:8.75mm;text-indent:-1.06mm;line-height:15.98pt;white-space:nowrap">Yth. ${esc(kpd)} di_</div>
+<div style="padding-left:8.89mm;line-height:13.4pt">Tempat</div>
+<div style="height:10.2pt"></div>
+<div style="padding-left:8.89mm;margin-top:.05pt;text-align:justify">Yang bertanda tangan dibawah ini :</div>
+${fld('Nama',U(S.ks)||dots,1)}${fld('Jabatan',esc(S.jb))}${fld('Unit Kerja',esc(S.ins)||dots)}${fld('NPSN',esc(S.npsn)||dots)}${fld('Kecamatan',esc(S.kec)||dots)}
+<div style="${J};margin-top:7.05pt">${esc(intro)}</div>
+<div style="height:7.05pt"></div>
+<table class="tb6"><colgroup><col style="width:10.6mm"><col style="width:47.3mm"><col style="width:22.3mm"><col style="width:29.1mm"><col style="width:36.6mm"><col style="width:24.8mm"></colgroup>
+<thead><tr><th>No</th><th>Nama</th><th>Jabatan</th><th>Nama Bank<br>No Rekening</th><th>Nama Di Rekening</th><th>Ket. Aktif/<br>Tidak Aktif</th></tr></thead><tbody>${tr}</tbody></table>
+<div style="height:8.2pt"></div>
+<div style="${J};margin-top:9.7pt;line-height:13.9pt">Sebagai bahan pertimbangan untuk melengkapi permohonan diatas, Bersama ini kami lampirkan beberapa dokumen, diantaranya :</div>
+<div style="padding-left:16.4mm;text-indent:-7.5mm;margin-top:8pt;margin-bottom:4pt;line-height:13.5pt"><span class="lb" style="width:7.5mm">1.</span>SPTJM</div>
+<div style="padding-left:16.4mm;text-indent:-7.5mm;margin-top:.2pt"><span class="lb" style="width:7.5mm">2.</span>Absensi Bulan ${t[0]} s.d ${t[1]} Tahun ${esc(S.thn)} (Triwulan ${t[2]})</div>
+<div style="height:9.2pt"></div>
+<div style="${J}">${esc(pen)}</div>
+<div style="height:17.8pt"></div>
+<div style="margin-left:105.2mm;margin-right:19.95mm;break-inside:avoid;page-break-inside:avoid"><div>${bot}</div><div>${esc(S.jb)}</div><div style="height:82.8pt"></div><div style="font-weight:700;text-decoration:underline">${U(S.ks)||'(Nama Kepala Sekolah)'}</div></div></article>`;
+  (ids||['v_sr']).forEach(id=>{const e=$(id);if(!e)return;e.innerHTML=h});
 }
+let ZM=1;
+function fitZ(id,pw,ph){const e=$(id);if(!e||e.hidden)return;const pane=e.parentElement,w=pane.clientWidth-20,hh=pane.clientHeight-20;if(w<60)return;let z=w/pw;if(ph&&hh>150)z=Math.min(z,hh/ph);e.style.zoom=Math.max(.3,Math.min(1,z)*ZM)}
+function zoomAll(){fitZ('v_imp',813,1247);fitZ('v_imp_sr',794,1247);fitZ('v_imp_ab',1247,0);fitZ('v_sr',794,1247);fitZ('v_ab',1247,0)}
+window.addEventListener('resize',zoomAll);
+let imT='sp';
+function imTab(k){imT=k;[['sp','v_imp'],['sr','v_imp_sr'],['ab','v_imp_ab']].forEach(([a,id])=>$(id).hidden=a!==k);document.querySelectorAll('[data-imt]').forEach(b=>b.classList.toggle('on',b.dataset.imt===k));render()}
+function render(){renderSP();if(cur==='imp'){renderIM();if(imT==='sr')renderSR(['v_imp_sr']);if(imT==='ab')renderAB(['v_imp_ab'])}if(cur==='srt')renderSR(['v_sr']);if(cur==='arc'){if(sub==='bar')renderBC();else renderAB()}zoomAll()}
+
 function fill(){document.querySelectorAll('[data-d]').forEach(e=>e.value=S.tmp&&S.tgl?S.tmp+', '+tglID(S.tgl):(S.tmp||(S.tgl?tglID(S.tgl):'')));document.querySelectorAll('[data-k]').forEach(e=>{if(e.type==='checkbox')e.checked=!!S[e.dataset.k];else e.value=S[e.dataset.k]??''})}
 document.querySelectorAll('[data-k]').forEach(e=>e.addEventListener('input',()=>{S[e.dataset.k]=e.type==='checkbox'?e.checked:e.value;save();fill();render()}));
 $('q').addEventListener('input',render);
-$('gl').addEventListener('input',e=>{const el=e.target,box=el.closest('.gr');if(!box||!el.dataset.g)return;const k=el.dataset.g;S.gr[+box.dataset.i][k]=k==='nom'?(+el.value||0):el.value;save();render()});
-$('gl').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.gr.splice(+b.dataset.del,1);save();glist();render()});
-$('addg').onclick=()=>{S.gr.push({n:'',nik:'',j:'Guru Kelas',rek:'',bank:'Bank Jabar Banten',nom:100000,an:'',ak:'Aktif'});save();glist();render();const l=$('gl').lastElementChild;if(l)l.querySelector('input').focus()};
-$('clr').onclick=()=>{if(!S.gr.length||!confirm('Hapus semua data guru?'))return;S.gr=[];save();glist();render()};
 function img(inp,key){inp.addEventListener('change',()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S[key]=r.result;save();render()};r.readAsDataURL(f)})}
-img($('kopf'),'kop');img($('kopg'),'kop');img($('kopl'),'kop');img($('barf'),'bar');
-$('rkop').onclick=$('rkopl').onclick=()=>{S.kop='';$('kopf').value='';$('kopg').value='';$('kopl').value='';save();render()};
+img($('kopf'),'kop');img($('kopg'),'kop');img($('barf'),'bar');
+$('rkop').onclick=()=>{S.kop='';$('kopf').value='';$('kopg').value='';save();render()};
 $('rbar').onclick=()=>{S.bar='';$('barf').value='';save();render()};
-$('rst').onclick=()=>{if(!confirm('Kembalikan semua isian ke data contoh? Data yang sudah Anda isi akan hilang.'))return;S=JSON.parse(JSON.stringify(DEF));save();fill();glist();render()};
+$('rst').onclick=()=>{if(!confirm('Kembalikan semua isian ke data contoh? Data yang sudah Anda isi akan hilang.'))return;S=JSON.parse(JSON.stringify(DEF));save();fill();render()};
 $('sv').onclick=()=>{save();const t=$('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
 
-/* ---------- Excel ---------- */
-const LTF=[['Tempat','s_tmp'],['Tanggal Surat (YYYY-MM-DD)','s_tgl'],['Nomor Surat','s_nomor'],['Sifat','s_sifat'],['Lampiran','s_lamp'],['Perihal','s_perihal'],['Kepada','s_kepada'],['Nama Kepala Sekolah','ks'],['Jabatan','jb'],['Unit Kerja','ins'],['NPSN','npsn'],['Kecamatan','kec'],['Triwulan (1-4)','tw'],['Tahun','thn']];
-const msg=(t,err)=>document.querySelectorAll('.imsg').forEach(e=>{e.textContent=t;e.className='note imsg'+(err?' err':'')});
-const norm=s=>String(s).toLowerCase().replace(/[^a-z]/g,'');
-$('tpl').onclick=$('tpl2').onclick=()=>{
-  if(typeof XLSX==='undefined'){msg('Pustaka XLSX belum termuat. Periksa koneksi internet lalu muat ulang halaman.',1);return}
-  const ws=XLSX.utils.aoa_to_sheet([['Nama','NIK','Jabatan','No Rekening','Bank','Nama Di Rekening','Status Keaktifan','Nominal Insentif/Bulan'],
-    ['CONTOH NAMA GURU','3200000000000001','Guru Kelas','0153000000101','BJB','CONTOH NAMA GURU','Aktif',100000],
-    ['CONTOH NAMA GURU 2','3200000000000002','Guru Kelas','0153000000102','BJB','CONTOH NAMA GURU 2','Aktif',100000]]);
-  ws['!cols']=[{wch:28},{wch:20},{wch:16},{wch:20},{wch:18},{wch:28},{wch:16},{wch:24}];
-  const ws2=XLSX.utils.aoa_to_sheet([['Petunjuk pengisian'],['1. Isi data mulai baris ke-2 pada sheet "Data Pegawai"; hapus baris contoh.'],['2. Kolom NIK dan No Rekening harus berformat teks agar angka 0 di depan tidak hilang.'],['3. Nominal Insentif/Bulan diisi angka saja, mis. 100000.'],['4. Jangan mengubah nama kolom pada baris pertama.']]);
-  ws2['!cols']=[{wch:90}];
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Data Pegawai');XLSX.utils.book_append_sheet(wb,ws2,'Petunjuk');
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Field','Isi']].concat(LTF.map(f=>[f[0],S[f[1]]||'']))),'Data Surat');XLSX.writeFile(wb,'Template_Data_Pegawai.xlsx');
+/* ---------- Import PDF SPTJM: pembaca ---------- */
+function ipJoin(its){its=its.slice().sort((a,b)=>a.x-b.x);let t='',px=null;its.forEach(i=>{const s=i.s;if(px!==null&&i.x-px>0.5&&!/\s$/.test(t)&&!/^\s/.test(s))t+=' ';t+=s;px=i.x+i.w});return t.replace(/\s+/g,' ').trim()}
+function ipLines(its,tol){tol=tol||3;const a=its.slice().sort((p,q)=>q.y-p.y),L=[];a.forEach(i=>{const l=L[L.length-1];if(l&&Math.abs(l.y-i.y)<=tol)l.it.push(i);else L.push({y:i.y,it:[i]})});return L.map(l=>ipJoin(l.it))}
+const ROM={I:1,II:2,III:3,IV:4};
+function ipHead(its,yMin){
+  const h={nomor:'',tw:'',thn:'',ks:'',jb:'',ins:'',npsn:''};
+  const ls=ipLines(its.filter(i=>yMin==null||i.y>yMin));
+  for(const l of ls){let m;
+    if(!h.tw&&(m=l.match(/TRIWULAN\s*(IV|III|II|I)(?![A-Za-z])/i))){h.tw=String(ROM[m[1].toUpperCase()]);const y=l.replace(/\s/g,'').match(/TAHUN(20\d\d)/i)||l.match(/(20\d\d)/);if(y)h.thn=y[1]}
+    else if(m=l.match(/^Nomor\s*:\s*(.*)$/i)){const v=m[1].trim();h.nomor=/^[.\s…_\-]*$/.test(v)?'':v}
+    else if(m=l.match(/^Nama\s*Instansi\s*:\s*(.+)$/i))h.ins=m[1].trim();
+    else if(m=l.match(/^Nama\s*:\s*(.+)$/i)){if(!h.ks)h.ks=m[1].trim()}
+    else if(m=l.match(/^Jabatan\s*:\s*(.+)$/i)){if(!h.jb)h.jb=m[1].trim()}
+    else if(m=l.match(/^NPSN\s*:\s*([\d\s]+)/i))h.npsn=m[1].replace(/\s/g,'')}
+  return h}
+function parseSptjm(pages){
+  const res={h:{},rows:[],warn:[]};
+  pages.forEach((its0,pi)=>{
+    const its=its0.filter(i=>i.s&&i.s.trim());
+    const T=i=>i.s.trim();
+    const hJ=its.find(i=>/^JABATAN$/.test(T(i))),hR=its.find(i=>/REKENING/.test(T(i))),hN=its.find(i=>/^NAMA\b/.test(T(i)));
+    const noH=its.filter(i=>/^NO$/.test(T(i))).sort((a,b)=>a.x-b.x)[0];
+    if(pi===0)res.h=ipHead(its,hJ?hJ.y+10:null);
+    if(!hJ||!hR||!hN||!noH){if(pi===0)res.warn.push('Judul kolom tabel tidak ditemukan.');return}
+    const yHdr=Math.min(...its.filter(i=>Math.abs(i.y-hJ.y)<=10&&i.x>=hN.x-5&&/^[A-Z&\/\.\s]+$/.test(T(i))).map(i=>i.y));
+    const hRNO=its.find(i=>/^NO$/.test(T(i))&&Math.abs(i.y-hR.y)<=3&&i.x>hJ.x+hJ.w-5&&i.x<hR.x);
+    const rS=hRNO?hRNO.x:hR.x,rE=hR.x+hR.w,rC=(rS+rE)/2,jC=hJ.x+hJ.w/2;
+    const b1=hJ.x-10,b2=(jC+rC)/2,b3=rE+12,noC=noH.x+noH.w/2;
+    const nums=its.filter(i=>/^\d{1,3}$/.test(T(i))&&i.y<yHdr-1&&Math.abs(i.x+i.w/2-noC)<=14).sort((a,b)=>b.y-a.y);
+    if(!nums.length)return;
+    const d=[];for(let k=1;k<nums.length;k++)d.push(nums[k-1].y-nums[k].y);d.sort((a,b)=>a-b);
+    const pitch=d.length?d[Math.floor(d.length/2)]:40,low=nums[nums.length-1].y-pitch*0.6;
+    const R=nums.map(n=>({no:n,name:[],jab:[],rek:[],nom:[]}));
+    its.forEach(i=>{if(nums.includes(i)||i.y>=yHdr-1||i.y<low)return;
+      let bi=0,bd=1e9;nums.forEach((n,k)=>{const dd=Math.abs(n.y-i.y);if(dd<bd){bd=dd;bi=k}});
+      const cx=i.x+i.w/2,r=R[bi];
+      if(i.x<b1)r.name.push(i);else if(cx<b2)r.jab.push(i);else if(cx<b3)r.rek.push(i);else r.nom.push(i)});
+    R.forEach(r=>{
+      const col=a=>ipLines(a).join(' ').replace(/\s+/g,' ').trim();
+      const nt=col(r.name),nikM=nt.match(/\b(\d{16})\b/)||nt.match(/(\d{10,})/);
+      const nik=nikM?nikM[1]:'';
+      const n=nt.replace(/NIK\s*:?/ig,'').replace(/\d{8,}/g,'').replace(/\s+/g,' ').trim();
+      const rt=col(r.rek),rkM=rt.match(/\d[\d\-]{5,}\d/),rek=rkM?rkM[0]:'';
+      const bank=rt.replace(rek,'').replace(/\s+/g,' ').trim();
+      const nm=col(r.nom).replace(/\s+/g,''),mm=nm.match(/Rp\.?([\d.]+)x(\d+)/i)||nm.match(/Rp\.?([\d.]+)/i);
+      const nom=mm?(+mm[1].replace(/\./g,'')||0):0;
+      if(!n&&!nik)return;
+      res.rows.push({n,nik,j:col(r.jab),rek,bank,an:'',ak:/TIDAK\s*AKTIF/i.test(col(r.nom))?'Tidak Aktif':'Aktif',nom:nom||100000})})});
+  return res}
+
+const IKEY='sptjm_imp_v1';
+let IMP=null,ipLast=['',0];
+try{const d=JSON.parse(localStorage.getItem(IKEY)||'null');if(d&&d.h&&Array.isArray(d.rows))IMP=d}catch(e){}
+function ipDraft(){try{if(IMP)localStorage.setItem(IKEY,JSON.stringify(IMP));else localStorage.removeItem(IKEY)}catch(e){}}
+function ipMsg(t,err){ipLast=[t,err];document.querySelectorAll('.imsgp').forEach(e=>{e.textContent=t;e.className='note imsgp'+(err?' err':'')})}
+function ipLoad(){return new Promise((ok,no)=>{if(window.pdfjsLib)return ok();const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok()};sc.onerror=()=>no(new Error('Pustaka pembaca PDF belum termuat. Periksa koneksi internet lalu coba lagi.'));document.head.appendChild(sc)})}
+async function ipPages(buf){await ipLoad();const pdf=await pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise,out=[];for(let p=1;p<=pdf.numPages;p++){const tc=await(await pdf.getPage(p)).getTextContent();out.push(tc.items.filter(t=>t.str&&t.str.trim()).map(t=>({s:t.str,x:t.transform[4],y:t.transform[5],w:t.width,h:t.height})))}return out}
+function ipData(){return{h:{nomor:S.nomor,tw:S.tw,thn:S.thn,ks:S.ks,jb:S.jb,ins:S.ins,npsn:S.npsn},rows:rowsAll().map(g=>Object.assign({ak:'Aktif'},g))}}
+function renderIM(){
+  const {h,rows}=ipData(),t=TW[h.tw]||TW[1],dots='..............................';let tot=0;
+  const body=rows.map((g,i)=>{const sub=(+g.nom||0)*3;tot+=sub;return `<tr><td>${i+1}</td><td class="nm">${esc(g.n)}<small>NIK: ${esc(g.nik)||'-'}</small></td><td>${esc(g.j)}</td><td class="rk">${esc(g.rek)||'-'}<small>${esc(g.bank)}</small></td><td class="n">${rp(g.nom)} x 3 Bulan</td><td class="n2">${rp(sub)},-</td><td class="stt">${/tidak/i.test(g.ak||'')?'TIDAK AKTIF':'AKTIF'}</td></tr>`}).join('');
+  $('v_imp').innerHTML=`<article class="paper sp"><div class="fit"><div class="kop">${kopH()}</div>
+  <h2 class="jdl">Surat Pernyataan Tanggung Jawab Mutlak (SPTJM)<br>Pencairan Triwulan ${t[2]} Tahun ${esc(h.thn)}</h2>
+  <div class="nmr">${h.nomor?`Nomor: <span>${esc(h.nomor)}</span>`:'Nomor: ........................................................'}</div>
+  <div class="by">Yang bertanda tangan di bawah ini:</div>
+  <div class="fld"><div><span class="l">Nama</span><span>: <b>${esc(h.ks)||dots}</b></span></div><div><span class="l">Jabatan</span><span>: <span>${esc(h.jb)}</span></span></div><div><span class="l">Nama Instansi</span><span>: <b>${esc(h.ins)||dots}</b></span></div><div><span class="l">NPSN</span><span>: <b>${esc(h.npsn)||dots}</b></span></div></div>
+  <p class="p1">Menyatakan dengan sesungguhnya bahwa data Guru yang kami ajukan untuk mendapatkan Pencairan Tunjangan Insentif Guru PAUD Swasta Triwulan ${t[2]} (${t[0]} s.d ${t[1]}) ${esc(h.thn)} adalah benar-benar Aktif mengajar pada semester berjalan dengan sah dan sesuai dengan dokumen fisik serta kondisi riil di lapangan.</p>
+  <div class="dh">Daftar Guru Aktif Penerima Insentif Triwulan ${t[2]} (${t[0]} s.d ${t[1]}) Tahun ${esc(h.thn)}:</div>
+  <table class="t"><thead><tr><th style="width:5.96%">No</th><th style="width:17.74%">Nama &amp; NIK</th><th style="width:12.82%">Jabatan</th><th style="width:14.9%">No Rekening</th><th style="width:19.67%">Nominal<br>Insentif/Bulan</th><th style="width:14.44%">Nominal<br>Insentif</th><th style="width:14.47%">Status<br>Keaktifan</th></tr></thead><tbody>${body}<tr class="tot"><td colspan="5" class="lb">TOTAL NOMINAL USULAN:</td><td colspan="2" class="v">${rp(tot)},-</td></tr></tbody></table>
+  <div class="endblk"><p class="p2">Apabila di kemudian hari terbukti pernyataan ini tidak benar dan menimbulkan kerugian negara, saya bersedia menerima sanksi hukum sesuai dengan peraturan perundang-undangan yang berlaku.</p>
+  <div class="ttd"><div class="val">${S.bar?`<img src="${S.bar}" alt="Barcode validasi">`:'<div class="ph2"></div>'}${esc(S.valt)}</div><div class="sg"><div>${esc(S.tmp||'Bekasi')}, ${S.tgl?esc(tglID(S.tgl)):'.................. '+esc(h.thn)}</div><div>${esc(h.jb)}</div><div class="mat">MATERAI<br>Rp 10.000</div><div class="nama">${esc(h.ks)||'(Nama Kepala Sekolah)'}</div></div></div></div></div></article>`;
+  const w=$('v_imp').parentElement.clientWidth-16;$('v_imp').style.zoom=Math.max(.4,Math.min(1,w/813));
+  fitOne($('v_imp').firstElementChild);
+  {const nm=$('ipnom');if(nm&&document.activeElement!==nm)nm.value=h.nomor||''}
+  ipDraft();
+  $('ipnote').textContent=IMP?'Pratinjau terisi otomatis dari hasil pembacaan PDF. Perubahan pada tabel koreksi atau kolom data langsung tampil di tiga dokumen di bawah.':'Pratinjau memakai data aplikasi saat ini. Unggah PDF SPTJM untuk mengimpor data baru; SPTJM, Surat Permohonan, dan Absen Kehadiran terisi otomatis.';
+}
+function renderIpr(){
+  const c=$('ipr');if(!IMP){c.hidden=true;c.innerHTML='';return}
+  const h=IMP.h,f=(l,k,ic2)=>`<div class="fr"><label>${l}</label><div class="inp"><i>${ic(ic2,16)}</i><input data-ih="${k}" value="${esc(h[k])}"></div></div>`;
+  c.hidden=false;
+  c.innerHTML=`<div class="ph">${ic('check')} HASIL PEMBACAAN PDF – PERIKSA &amp; KOREKSI</div><div class="fb" style="flex:none;padding-bottom:18px"><p class="note" style="margin:0 0 8px">Ubah isian tabel di bawah; SPTJM, Surat Permohonan, dan Absen Kehadiran langsung ikut berubah. Data sekolah dan kepala sekolah diatur pada kolom di atas.</p>
+  <div class="ipt"><table><thead><tr><th>No</th><th>Nama</th><th>NIK</th><th>Jabatan</th><th>No. Rekening</th><th>Bank</th><th>Nominal/bln</th><th></th></tr></thead><tbody>${IMP.rows.map((r,i)=>`<tr><td>${i+1}</td><td><input data-ir="${i}" data-k2="n" value="${esc(r.n)}"></td><td><input data-ir="${i}" data-k2="nik" value="${esc(r.nik)}"></td><td><input data-ir="${i}" data-k2="j" value="${esc(r.j)}"></td><td><input data-ir="${i}" data-k2="rek" value="${esc(r.rek)}"></td><td><input data-ir="${i}" data-k2="bank" value="${esc(r.bank)}"></td><td><input data-ir="${i}" data-k2="nom" type="number" min="0" value="${r.nom}"></td><td><button type="button" class="x" data-idel="${i}" title="Hapus baris">✕</button></td></tr>`).join('')}</tbody></table></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" class="btn" id="iadd">+ Tambah baris</button><button type="button" class="btn" id="icl">Tutup tabel koreksi</button></div><p class="note imsgp" style="margin-top:10px"></p></div>`;
+  ipMsg(ipLast[0],ipLast[1]);
+}
+function ipApply(first){
+  if(!IMP)return;const h=IMP.h,rows=IMP.rows.filter(r=>r.n&&r.n.trim()),nz=x=>String(x||'').toUpperCase().replace(/[^A-Z]/g,'');
+  if(first){S.nomor=h.nomor||S.nomor||'';if(h.tw)S.tw=String(h.tw);if(h.thn)S.thn=String(h.thn);if(h.ks)S.ks=h.ks;if(h.jb)S.jb=h.jb;if(h.ins)S.ins=h.ins;if(h.npsn)S.npsn=h.npsn;S.athn=S.thn;S.bln='tw'}
+  const ksRow=rows.find(r=>/kepala/i.test(r.j)||(S.ks&&nz(r.n)===nz(S.ks)));
+  const gur=rows.filter(r=>r!==ksRow).map(r=>({n:r.n.trim(),nik:r.nik,j:r.j||'Guru Kelas',rek:r.rek,bank:r.bank,an:r.an||'',ak:r.ak||'Aktif',nom:+r.nom||100000}));
+  if(ksRow){S.ksnik=ksRow.nik;S.ksrek=ksRow.rek;S.ksbank=ksRow.bank;S.ksnom=+ksRow.nom||0;if(!S.ks)S.ks=ksRow.n;if(!S.ksnip)S.ksnip=ksRow.nik;if(first)S.inc=true}else if(first)S.inc=false;
+  S.gr=gur;save();fill();render();
+}
+$('ipdf').addEventListener('change',async()=>{
+  const f=$('ipdf').files[0];if(!f)return;ipMsg('Membaca PDF...');
+  try{
+    const pages=await ipPages(await f.arrayBuffer());
+    if(!pages.some(p=>p.length)){IMP=null;renderIpr();renderIM();ipMsg('PDF tidak berisi teks (kemungkinan hasil scan/foto). Gunakan PDF asli dari aplikasi, bukan hasil scan.',1);return}
+    const r=parseSptjm(pages);
+    if(!r.rows.length){IMP=null;renderIpr();renderIM();ipMsg('Tabel daftar guru tidak ditemukan pada PDF ini. Pastikan PDF adalah SPTJM dengan tabel No, Nama & NIK, Jabatan, No Rekening, Nominal.',1);return}
+    IMP={h:r.h,rows:r.rows};if(!IMP.h.nomor)IMP.h.nomor=S.nomor||'';renderIpr();ipApply(true);
+    ipMsg('PDF terbaca: '+r.rows.length+' baris. Data otomatis terisi ke SPTJM, Surat Permohonan, dan Absen Kehadiran (lihat di bawah). Periksa dan koreksi bila perlu.');
+  }catch(e){ipMsg('Gagal membaca PDF: '+e.message,1)}
+  $('ipdf').value=''});
+$('ipr').addEventListener('input',e=>{const el=e.target;if(!IMP)return;
+  if(el.dataset.ir!==undefined){const k=el.dataset.k2;IMP.rows[+el.dataset.ir][k]=k==='nom'?(+el.value||0):el.value;ipApply(false)}});
+$('ipr').addEventListener('click',e=>{
+  const d=e.target.closest('[data-idel]');if(d){IMP.rows.splice(+d.dataset.idel,1);renderIpr();ipApply(false);return}
+  if(e.target.closest('#iadd')){IMP.rows.push({n:'',nik:'',j:'Guru Kelas',rek:'',bank:'Bank Jabar Banten',an:'',ak:'Aktif',nom:100000});renderIpr()}
+  else if(e.target.closest('#icl')){IMP=null;ipMsg('');renderIpr();ipDraft();render()}});
+$('imanual').onclick=()=>{IMP={h:{nomor:S.nomor,tw:S.tw,thn:S.thn,ks:S.ks,jb:S.jb,ins:S.ins,npsn:S.npsn},rows:rowsAll().map(g=>({n:g.n,nik:g.nik||'',j:g.j||'',rek:g.rek||'',bank:g.bank||'',an:'',ak:'Aktif',nom:+g.nom||0}))};renderIpr();ipMsg('Tabel data guru siap diedit. Perubahan langsung diterapkan ke SPTJM, Surat Permohonan, dan Absen Kehadiran.');$('ipr').scrollIntoView({behavior:'smooth'})};
+img($('kopi'),'kop');
+$('rkopi').onclick=()=>{S.kop='';$('kopi').value='';save();render()};
+$('ipprn').onclick=prn;
+$('ipnom').addEventListener('input',e=>{const v=e.target.value;S.nomor=v;save();if(IMP)IMP.h.nomor=v;fill();render()});
+$('ipsave').onclick=()=>{
+  if(IMP)S.nomor=IMP.h.nomor||'';
+  save();ipDraft();
+  const t=$('toast');t.textContent='Data tersimpan';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800);
+  ipMsg('Tersimpan di perangkat ini (localStorage): nomor surat, tempat & tanggal, kop'+(IMP?', dan hasil pembacaan PDF ('+IMP.rows.length+' baris)':'')+'.');
 };
-document.querySelectorAll('.impf').forEach(inp=>inp.addEventListener('change',()=>{
-  const f=inp.files[0];if(!f)return;
-  if(typeof XLSX==='undefined'){msg('Pustaka XLSX belum termuat. Periksa koneksi internet lalu muat ulang halaman.',1);return}
-  const r=new FileReader();
-  r.onload=()=>{try{
-    const wb=XLSX.read(r.result,{type:'array'});
-    const js=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false});
-    let ns=0;const sw=wb.Sheets['Data Surat'];
-    if(sw){XLSX.utils.sheet_to_json(sw,{header:1,raw:false,defval:''}).forEach(r=>{const f=LTF.find(x=>norm(x[0])===norm(r[0]));if(!f)return;let v=String(r[1]).trim();if(!v)return;
-      if(f[1]==='s_tgl'&&!/^\d{4}-\d\d-\d\d$/.test(v)){const d=new Date(v);if(!isNaN(d))v=d.toISOString().slice(0,10)}S[f[1]]=v;ns++});save();fill()}
-    const out=[];
-    js.forEach(o=>{
-      const g={n:'',nik:'',j:'Guru Kelas',rek:'',bank:'Bank Jabar Banten',an:'',ak:'Aktif',nom:100000};
-      for(const k in o){const h=norm(k),v=String(o[k]).trim();if(!v)continue;
-        if(h.includes('namadi')||h.includes('atasnama'))g.an=v;else if(h.includes('status')||h.includes('keaktifan'))g.ak=/tidak/i.test(v)?'Tidak Aktif':'Aktif';else if(h.includes('bank'))g.bank=v;else if(h.includes('rek'))g.rek=v;else if(h.includes('nik'))g.nik=v;
-        else if(h.includes('nominal')||h.includes('insentif'))g.nom=+v.replace(/[^\d]/g,'')||100000;
-        else if(h.includes('jabatan'))g.j=v;else if(h.includes('nama'))g.n=v}
-      if(g.n)out.push(g)});
-    if(!out.length){if(ns){render();msg('Data surat berhasil diimpor ('+ns+' isian).');return}msg('Tidak ada baris data yang terbaca. Pastikan memakai template yang disediakan.',1);return}
-    S.gr=$('imode').value==='add'?S.gr.concat(out):out;save();glist();render();
-    msg(out.length+' guru berhasil diimpor'+(ns?' + '+ns+' isian surat.':'.'));
-  }catch(e){msg('Gagal membaca file: '+e.message,1)}
-  inp.value=''};
-  r.readAsArrayBuffer(f);
-}));
 
 /* ---------- Cetak ---------- */
-function prn(){
-  const m=(cur==='arc'&&sub==='abs')?'abs':cur==='arc'?'bar':cur==='let'?'surat':'sptjm';
-  const pg={abs:'@page{size:330mm 215mm;margin:0}',bar:'@page{size:215mm 330mm;margin:0}',surat:'@page{size:215mm 330mm;margin:14mm 20mm}',sptjm:'@page{size:215mm 330mm;margin:14mm 20mm}'}[m];
+function prn(mm){
+  const m=(typeof mm==='string'&&mm)||(cur==='imp'?'imp':cur==='srt'?'surat':(cur==='arc'&&sub==='abs')?'abs':cur==='arc'?'bar':'sptjm');
+  if(cur==='imp')imTab({imp:'sp',surat:'sr',abs:'ab'}[m]||'sp');
+  const pg={abs:'@page{size:330mm 215mm;margin:0}',bar:'@page{size:215mm 330mm;margin:0}',surat:'@page{size:210mm 330mm;margin:11mm}',sptjm:'@page{size:215mm 330mm;margin:14mm 20mm}',imp:'@page{size:215mm 330mm;margin:14mm 20mm}'}[m];
   $('pgs').textContent=pg;
-  document.body.classList.remove('pm-sptjm','pm-surat','pm-bar','pm-abs');document.body.classList.add('pm-'+m);
+  document.body.classList.remove('pm-sptjm','pm-surat','pm-bar','pm-abs','pm-imp');document.body.classList.add('pm-'+m);
   render();setTimeout(()=>window.print(),80)}
-window.addEventListener('afterprint',()=>document.body.classList.remove('pm-sptjm','pm-surat','pm-bar','pm-abs'));
+window.addEventListener('afterprint',()=>document.body.classList.remove('pm-sptjm','pm-surat','pm-bar','pm-abs','pm-imp'));
 $('pr1').onclick=prn;$('pr2').onclick=prn;document.querySelectorAll('.prn').forEach(b=>b.onclick=prn);
 $('ph4').innerHTML=ic('print')+' MENU CETAK';
-const PB={sptjm:['file','Cetak SPTJM'],surat:['file','Cetak Surat Permohonan'],bar:['bar','Cetak Barcode Pegawai'],abs:['cal','Cetak Absensi']};
-const PB2={sptjm:['print','Cetak SPTJM'],surat:['file','Buka Cetak Surat'],bar:['bar','Buka Cetak Barcode'],abs:['cal','Buka Cetak Absensi']};
+const PB={sptjm:['file','Cetak SPTJM'],bar:['bar','Cetak Barcode Pegawai'],abs:['cal','Cetak Absensi']};
+const PB2={sptjm:['print','Cetak SPTJM'],surat:['file','Buka Cetak Surat Permohonan'],bar:['bar','Buka Cetak Barcode'],abs:['cal','Buka Cetak Absen']};
 document.querySelectorAll('[data-pr]').forEach(b=>{const k=b.dataset.pr;b.innerHTML=ic(PB2[k][0],16)+' '+PB2[k][1];b.onclick=()=>{if(k==='sptjm'){prn();return}
-  if(k!=='surat')document.querySelector('[data-sub="'+k+'"]').click();go(k==='surat'?6:7)}});
+  if(k==='surat'){go(2);return}
+  document.querySelector('[data-sub="'+k+'"]').click();go(3)}});
 document.addEventListener('click',e=>{const t=e.target.closest('.tt1');document.querySelectorAll('.tt1 .pop').forEach(p=>{if(!t||p.parentElement!==t)p.hidden=true;else if(e.target.matches('[data-d]'))p.hidden=!p.hidden})});
 document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{sub=b.dataset.sub;document.querySelectorAll('[data-sub]').forEach(x=>x.classList.toggle('on',x===b));$('sub_bar').hidden=sub!=='bar';$('sub_abs').hidden=sub!=='abs';render()});
-fill();glist();go(5);
+
+$('ph_pv').innerHTML=ic('eye')+' PRATINJAU DOKUMEN (TERISI OTOMATIS)';$('ph_sr3').innerHTML=ic('eye')+' PRATINJAU SURAT PERMOHONAN';
+$('b_sp').innerHTML=ic('print',16)+' Cetak SPTJM';$('b_sr').innerHTML=ic('print',16)+' Cetak Surat Permohonan';$('b_ab').innerHTML=ic('print',16)+' Cetak Absen';
+$('b_sr3').innerHTML=ic('print',16)+' Cetak Surat Permohonan';$('b_bc').innerHTML=ic('print',16)+' Cetak Barcode';$('b_ab3').innerHTML=ic('print',16)+' Cetak Absen';
+document.querySelectorAll('[data-ipp]').forEach(b=>b.onclick=()=>prn(b.dataset.ipp));
+document.querySelectorAll('[data-imt]').forEach(b=>b.onclick=()=>imTab(b.dataset.imt));
+document.querySelectorAll('.pvbar [data-ipp]').forEach(b=>{const bar=b.parentElement;if(bar.querySelector('.zmc'))return;bar.insertAdjacentHTML('beforeend','<span class="zmc" title="Perbesar / perkecil pratinjau"><button type="button" data-zm="-">−</button><span class="zmv">Pas</span><button type="button" data-zm="+">+</button></span>')});
+document.querySelectorAll('[data-zm]').forEach(b=>b.onclick=()=>{ZM=Math.max(1,Math.min(3,ZM+(b.dataset.zm==='+'?.25:-.25)));document.querySelectorAll('.zmv').forEach(e=>e.textContent=ZM===1?'Pas':Math.round(ZM*100)+'%');zoomAll()});
+fill();renderIpr();go(0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{render()}catch(e){}});
 </script>
 </body>
 </html>
